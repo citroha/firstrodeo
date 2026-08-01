@@ -6,7 +6,7 @@
   <title>CitRoha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=Noto+Sans+Devanagari:wght@700;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -28,7 +28,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
     body {
       background: var(--black);
       color: var(--white);
@@ -36,8 +36,12 @@
       font-size: 16px;
       line-height: 1.65;
       overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      position: relative;
     }
     a { color: inherit; text-decoration: none; }
+    img, svg { max-width: 100%; }
 
     body::after {
       content: '';
@@ -67,6 +71,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 1.4rem 3rem;
       transition: background 0.4s, border-color 0.4s;
+      gap: 1rem;
     }
     nav.scrolled {
       background: rgba(4,6,10,0.94);
@@ -79,6 +84,16 @@
       font-size: 1.15rem;
       letter-spacing: 0.02em;
       display: flex; align-items: center; gap: 0.5rem;
+      white-space: nowrap;
+    }
+    .nav-logo-tag {
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-left: 0.35rem;
+      white-space: nowrap;
     }
     /* CitRoha as one word — colour splits within the word */
     .nav-logo .word { display: inline; }
@@ -114,6 +129,8 @@
       color: var(--orange);
       padding: 0.44rem 1rem;
       transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .nav-cta:hover { background: var(--orange); color: var(--black); border-color: var(--orange); }
 
@@ -124,11 +141,13 @@
       overflow: hidden;
       background: var(--orange);
       padding: 0.44rem 0;
+      width: 100%;
     }
     .ticker-track {
       display: flex;
       white-space: nowrap;
       animation: scroll-ticker 32s linear infinite;
+      width: max-content;
     }
     .ticker-track span {
       font-family: var(--font-mono);
@@ -146,7 +165,7 @@
 
     /* ── HERO — full viewport, centred ── */
     .hero {
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -155,6 +174,8 @@
       position: relative;
       overflow: hidden;
       background: var(--black);
+      padding: 2rem 1.5rem;
+      width: 100%;
     }
 
     /* ambient orbs */
@@ -178,12 +199,12 @@
       top: 25%; left: 35%;
     }
 
-    /* Sanskrit watermark — fills background */
+    /* Sanskrit watermark — fills background, sits fully behind wordmark */
     .hero-watermark {
       position: absolute;
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      font-size: clamp(100px, 20vw, 300px);
+      font-size: clamp(70px, 20vw, 300px);
       font-family: 'Noto Sans Devanagari', 'Noto Sans', serif;
       font-weight: 900;
       white-space: nowrap;
@@ -195,6 +216,7 @@
         0 0 200px rgba(27,79,216,0.06);
       animation: wmPulse 5s ease-in-out infinite;
       z-index: 0;
+      max-width: 100vw;
     }
     @keyframes wmPulse {
       0%,100% { -webkit-text-stroke: 1px rgba(59,123,255,0.13); }
@@ -207,24 +229,29 @@
       display: flex; flex-direction: column;
       align-items: center;
       gap: 0;
+      width: 100%;
+      max-width: 100%;
     }
 
     .hero-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.62rem; letter-spacing: 0.24em;
+      font-size: 0.62rem; letter-spacing: 0.2em;
       text-transform: uppercase; color: var(--orange);
       margin-bottom: 2rem;
       opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+      padding: 0 0.5rem;
     }
 
     .hero-wordmark {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(5rem, 13vw, 12rem);
+      font-size: clamp(3.4rem, 13vw, 12rem);
       line-height: 0.88;
       letter-spacing: -0.04em;
       margin-bottom: 1rem;
       overflow: hidden;
+      position: relative;
+      z-index: 2;
     }
     .hero-wordmark .c,
     .hero-wordmark .r,
@@ -246,17 +273,27 @@
       font-family: var(--font-mono);
       font-size: 0.68rem; letter-spacing: 0.2em;
       text-transform: uppercase; color: var(--muted);
-      margin-bottom: 2.8rem;
+      margin-bottom: 1.4rem;
       opacity: 0; animation: fadeUp 0.8s 0.28s forwards;
+    }
+
+    .hero-legal {
+      font-family: var(--font-mono);
+      font-size: 0.6rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted-lt);
+      margin-bottom: 2.4rem;
+      opacity: 0; animation: fadeUp 0.8s 0.32s forwards;
     }
 
     .hero-desc {
       max-width: 440px;
+      width: 100%;
       font-size: 1rem;
       color: var(--muted-lt);
       line-height: 1.75;
       margin-bottom: 2.8rem;
       opacity: 0; animation: fadeUp 0.8s 0.36s forwards;
+      padding: 0 0.5rem;
     }
 
     .hero-actions {
@@ -315,7 +352,7 @@
     .divider { height: 1px; background: var(--border); margin: 0 3rem; }
 
     /* ── SECTION SHELL ── */
-    section { padding: 7rem 3rem; }
+    section { padding: 7rem 3rem; overflow: hidden; }
     .section-label {
       font-family: var(--font-mono);
       font-size: 0.6rem; letter-spacing: 0.26em;
@@ -329,8 +366,8 @@
     }
     h2.section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4.4rem);
-      font-weight: 800; line-height: 0.95;
+      font-size: clamp(2.1rem, 5vw, 4.4rem);
+      font-weight: 800; line-height: 1;
       letter-spacing: -0.03em; margin-bottom: 1.6rem;
     }
 
@@ -376,6 +413,7 @@
       padding: 1.5rem;
       background: rgba(10,21,40,0.5);
       display: flex; align-items: center; gap: 1.2rem;
+      flex-wrap: wrap;
     }
     .founder-card-avatar {
       width: 48px; height: 48px; border-radius: 50%;
@@ -385,6 +423,7 @@
       font-size: 1rem; font-weight: 800; color: var(--white);
       flex-shrink: 0;
     }
+    .founder-card-text { min-width: 0; }
     .founder-card-text .name {
       font-family: var(--font-display);
       font-size: 0.98rem; font-weight: 700; color: var(--white);
@@ -405,6 +444,7 @@
       border-bottom: 1px solid rgba(255,255,255,0.1);
       padding-bottom: 0.1rem;
       transition: color 0.2s, border-color 0.2s;
+      word-break: break-all;
     }
     .founder-email:hover { color: var(--orange); border-color: var(--orange); }
 
@@ -419,8 +459,9 @@
       background: linear-gradient(90deg, var(--blue), var(--orange));
     }
     .etym-row {
-      display: flex; align-items: center; gap: 1.4rem;
-      padding: 1.5rem 1.8rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 0.5rem;
+      padding: 1.8rem 1.8rem;
       border-bottom: 1px solid var(--border);
       transition: background 0.2s;
     }
@@ -429,7 +470,7 @@
     .etym-word {
       font-family: var(--font-display);
       font-size: 1.9rem; font-weight: 800;
-      color: var(--blue-lt); min-width: 90px; line-height: 1;
+      color: var(--blue-lt); line-height: 1;
     }
     .etym-devanagari {
       font-size: 1.25rem; color: var(--orange);
@@ -454,7 +495,10 @@
       background: var(--navy);
       border: 1px solid var(--border-b);
       position: relative; overflow: hidden;
+      max-width: 100%;
     }
+    .venture-card-featured + .venture-card-featured { margin-top: 2.5rem; }
+    .tag-soon { color: var(--blue-lt); border-color: rgba(59,123,255,0.4); }
     /* top accent line */
     .venture-card-featured::before {
       content: '';
@@ -490,6 +534,7 @@
     }
     .vc-tag-row {
       display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem;
+      flex-wrap: wrap;
     }
     .vc-label {
       font-family: var(--font-mono); font-size: 0.58rem;
@@ -504,7 +549,7 @@
     .tag-live { color: var(--orange); border-color: rgba(245,108,13,0.4); }
     .vc-name {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-size: clamp(2rem, 4vw, 3.6rem);
       font-weight: 800; letter-spacing: -0.03em; line-height: 1;
     }
     .vc-sub {
@@ -538,6 +583,7 @@
     .vc-feature {
       padding: 1.5rem 1.8rem;
       border-right: 1px solid var(--border);
+      min-width: 0;
     }
     .vc-feature:last-child { border-right: none; }
     .vc-feature-title {
@@ -590,7 +636,7 @@
     }
     .vision-number {
       font-family: var(--font-display);
-      font-size: clamp(5rem, 9vw, 8rem);
+      font-size: clamp(4rem, 9vw, 8rem);
       font-weight: 800; letter-spacing: -0.04em; line-height: 1;
     }
     .vision-number .n { color: var(--white); }
@@ -607,8 +653,8 @@
     }
     .vision-statement {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.6vw, 2.4rem);
-      font-weight: 700; line-height: 1.2;
+      font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+      font-weight: 700; line-height: 1.25;
       letter-spacing: -0.02em; margin-bottom: 1.4rem;
     }
     .vision-body {
@@ -625,6 +671,7 @@
     .stat-item {
       padding: 2.4rem 3rem;
       border-right: 1px solid var(--border);
+      min-width: 0;
     }
     .stat-item:last-child { border-right: none; }
     .stat-num {
@@ -652,6 +699,7 @@
       background: var(--black);
       padding: 2.8rem 2.2rem;
       transition: background 0.3s;
+      min-width: 0;
     }
     .phil-item:hover { background: rgba(10,21,40,0.7); }
     .phil-icon {
@@ -676,17 +724,18 @@
       position: absolute; top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       font-family: var(--font-display); font-weight: 800;
-      font-size: clamp(80px, 16vw, 200px);
+      font-size: clamp(60px, 16vw, 200px);
       color: transparent;
       -webkit-text-stroke: 1px rgba(27,79,216,0.06);
       white-space: nowrap; pointer-events: none;
       letter-spacing: -0.04em; user-select: none;
+      max-width: 100vw;
     }
     .contact-inner { position: relative; z-index: 2; }
     .contact-title {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 6vw, 5.5rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 0.95;
+      font-size: clamp(2.2rem, 6vw, 5.5rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
       margin-bottom: 1.6rem;
     }
     .contact-title .o { color: var(--orange); }
@@ -702,8 +751,14 @@
       padding-bottom: 0.22rem;
       transition: color 0.2s; display: inline-block;
       margin-bottom: 2.4rem;
+      word-break: break-all;
     }
     .contact-email:hover { color: var(--orange); }
+    .contact-legal {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-top: 1.6rem;
+    }
 
     /* ── FOOTER ── */
     footer {
@@ -713,16 +768,23 @@
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 1rem;
     }
+    .footer-logo-wrap { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
     .footer-logo {
       font-family: var(--font-display); font-weight: 800;
       font-size: 0.88rem; letter-spacing: 0.02em;
     }
     .footer-logo .r { color: var(--blue-lt); }
     .footer-logo .h { color: var(--orange); }
+    .footer-legal-tag {
+      font-family: var(--font-mono); font-size: 0.56rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted);
+    }
     .footer-note {
       font-family: var(--font-mono); font-size: 0.56rem;
       letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--muted);
+      text-align: center;
     }
     .footer-links {
       display: flex; gap: 1.8rem;
@@ -735,29 +797,57 @@
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
-      nav { padding: 1.1rem 1.6rem; }
+      nav { padding: 1.1rem 1.4rem; }
       .nav-links { display: none; }
-      section { padding: 4.5rem 1.6rem; }
-      .divider { margin: 0 1.6rem; }
+      .nav-logo-tag { display: none; }
+      section { padding: 4.5rem 1.4rem; }
+      .divider { margin: 0 1.4rem; }
       .scroll-hint { display: none; }
+
+      .hero { padding: 5.5rem 1.2rem 3rem; }
+      .hero-watermark { font-size: clamp(60px, 42vw, 140px); opacity: 0.85; }
+      .hero-wordmark { font-size: clamp(2.8rem, 18vw, 5rem); }
+      .hero-desc { font-size: 0.92rem; }
+
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .founder-card { padding: 1.2rem; }
+      .etym-row { padding: 1.2rem; gap: 1rem; }
+      .etym-word { min-width: 70px; font-size: 1.5rem; }
+
       .ventures-header { grid-template-columns: 1fr; gap: 1.5rem; }
-      .vc-top { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1.6rem 0; }
+      .vc-top { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1.4rem 0; }
       .vc-stats { flex-direction: row; flex-wrap: wrap; gap: 1.2rem; }
       .vc-stat { text-align: left; }
-      .vc-body { padding: 1.4rem 1.6rem; }
+      .vc-body { padding: 1.4rem 1.4rem; }
       .vc-features { grid-template-columns: 1fr; }
-      .vc-feature { border-right: none; border-bottom: 1px solid var(--border); }
+      .vc-feature { border-right: none; border-bottom: 1px solid var(--border); padding: 1.4rem; }
       .vc-feature:last-child { border-bottom: none; }
-      .vc-footer { padding: 1.2rem 1.6rem; }
-      .vision-strip { grid-template-columns: 1fr; gap: 2.5rem; padding: 4.5rem 1.6rem; }
+      .vc-footer { padding: 1.2rem 1.4rem; }
+
+      .vision-strip { grid-template-columns: 1fr; gap: 2.5rem; padding: 4.5rem 1.4rem; }
+      .vision-number { font-size: clamp(3rem, 16vw, 5rem); }
+
       .stats-row { grid-template-columns: 1fr 1fr; }
-      .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem 1.6rem; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1.8rem 1.4rem; }
       .stat-item:nth-child(odd) { border-right: 1px solid var(--border); }
+      .stat-num { font-size: 2rem; }
+
       .phil-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; text-align: center; padding: 1.5rem 1.6rem; }
+
+      .contact { padding: 5.5rem 1.4rem; }
+      .contact-wm { font-size: clamp(50px, 26vw, 100px); }
+
+      footer { flex-direction: column; text-align: center; padding: 1.5rem 1.4rem; }
+      .footer-logo-wrap { justify-content: center; }
       .footer-links { justify-content: center; }
     }
+
+    @media (max-width: 420px) {
+      .hero-wordmark { font-size: 2.5rem; }
+      .hero-watermark { font-size: clamp(50px, 44vw, 110px); }
+      .vc-name { font-size: 1.7rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; transition: none; }
     }
@@ -772,6 +862,7 @@
     <div class="nav-logo">
       <span class="logo-pip"></span>
       <span class="word"><span class="c">Cit</span><span class="r">Ro</span><span class="h">ha</span></span>
+      <span class="nav-logo-tag">Pvt Ltd</span>
     </div>
     <div class="nav-links">
       <a href="#about">About</a>
@@ -785,17 +876,19 @@
   <!-- TICKER -->
   <div class="ticker-wrap">
     <div class="ticker-track">
-      <span>CitRoha <span class="ticker-sep">✦</span></span>
+      <span>CitRoha Pvt Ltd <span class="ticker-sep">✦</span></span>
       <span>Consciousness Rising <span class="ticker-sep">✦</span></span>
       <span>चित् · Awareness <span class="ticker-sep">✦</span></span>
       <span>रोह · To Rise <span class="ticker-sep">✦</span></span>
       <span>SerenOra Care — Calmer clinics, clearer patients <span class="ticker-sep">✦</span></span>
+      <span>CitVaani — The conscious voice <span class="ticker-sep">✦</span></span>
       <span>Healthcare for India <span class="ticker-sep">✦</span></span>
-      <span>CitRoha <span class="ticker-sep">✦</span></span>
+      <span>CitRoha Pvt Ltd <span class="ticker-sep">✦</span></span>
       <span>Consciousness Rising <span class="ticker-sep">✦</span></span>
       <span>चित् · Awareness <span class="ticker-sep">✦</span></span>
       <span>रोह · To Rise <span class="ticker-sep">✦</span></span>
       <span>SerenOra Care — Calmer clinics, clearer patients <span class="ticker-sep">✦</span></span>
+      <span>CitVaani — The conscious voice <span class="ticker-sep">✦</span></span>
       <span>Healthcare for India <span class="ticker-sep">✦</span></span>
     </div>
   </div>
@@ -815,10 +908,11 @@
       </div>
 
       <div class="hero-pronunciation">चित् + रोह &nbsp;·&nbsp; chit-RO-ha</div>
+      <div class="hero-legal">CitRoha Pvt Ltd</div>
 
       <p class="hero-desc">
-        A private limited company building conscious healthcare ventures for India —
-        starting with clinic communication, expanding into every gap that matters.
+        A private limited company building conscious ventures for India —
+        from clinic communication to honest debate, expanding into every gap that matters.
       </p>
 
       <div class="hero-actions">
@@ -837,7 +931,7 @@
 
   <!-- ABOUT -->
   <section class="about" id="about">
-    <div class="section-label reveal">About CitRoha</div>
+    <div class="section-label reveal">About CitRoha Pvt Ltd</div>
     <h2 class="section-title reveal">The name<br>holds the mission.</h2>
 
     <div class="about-grid">
@@ -910,9 +1004,9 @@
         <h2 class="section-title reveal">Healthcare,<br>reimagined.</h2>
       </div>
       <p class="ventures-desc reveal d2">
-        Each venture under CitRoha addresses a specific, meaningful gap in India's
-        healthcare landscape. We begin with clinic communication and expand into every domain
-        where greater awareness means better lives.
+        Each venture under CitRoha Pvt Ltd addresses a specific, meaningful gap — from
+        clinic communication to how honest arguments get made. Different problems,
+        one conscious approach.
       </p>
     </div>
 
@@ -975,6 +1069,67 @@
         <a href="https://serenoracare.com" target="_blank" class="card-arrow">Visit SerenOra Care</a>
       </div>
     </div>
+
+    <div class="venture-card-featured reveal-scale">
+      <div class="vc-top">
+        <div>
+          <div class="vc-tag-row">
+            <span class="vc-label">Venture 02</span>
+            <span class="card-tag tag-live">Finance channel live</span>
+          </div>
+          <div class="vc-name">CitVaani</div>
+          <div class="vc-sub">चित् + वाणी · The conscious voice · Debate platform · India</div>
+        </div>
+        <div class="vc-stats">
+          <div class="vc-stat">
+            <div class="vc-stat-num">2</div>
+            <div class="vc-stat-lbl">voices per<br>contested question</div>
+          </div>
+          <div class="vc-stat">
+            <div class="vc-stat-num">6</div>
+            <div class="vc-stat-lbl">channels, from finance<br>to tech &amp; culture</div>
+          </div>
+          <div class="vc-stat">
+            <div class="vc-stat-num">1x</div>
+            <div class="vc-stat-lbl">monthly open call<br>for new writers</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="vc-body">
+        CitVaani is a space under CitRoha where contested questions get argued honestly,
+        from more than one side — and nobody's forced to pretend there's no tension left.
+        It doesn't take a side; it curates one, sometimes two, and lets the tension stay
+        a tension. Some subjects aren't up for debate at all, and CitVaani is just as
+        deliberate about naming those.
+      </p>
+
+      <div class="vc-features">
+        <div class="vc-feature">
+          <div class="vc-feature-title">The case for, the case against</div>
+          <div class="vc-feature-body">An invited writer makes the strongest version of one position on a genuinely contested question. A second writer argues the opposing view in earnest. Neither piece is edited to "win."</div>
+        </div>
+        <div class="vc-feature">
+          <div class="vc-feature-title">"In Our Voice"</div>
+          <div class="vc-feature-body">Every point–counterpoint pair ends with a short editorial note — not a verdict, but a naming of what's still unresolved. It's the one place CitVaani's own voice appears.</div>
+        </div>
+        <div class="vc-feature">
+          <div class="vc-feature-title">Finance &amp; Money — live now</div>
+          <div class="vc-feature-body">One channel runs differently: a straight-up, day-by-day personal finance series starting from zero, written the way a smart friend would explain it — no jargon, no judgment.</div>
+        </div>
+      </div>
+
+      <div class="vc-footer">
+        <div class="pillars">
+          <span class="pillar">Point–Counterpoint</span>
+          <span class="pillar">Editorial Voice</span>
+          <span class="pillar">Six Channels</span>
+          <span class="pillar">Monthly Open Call</span>
+          <span class="pillar">Finance &amp; Money Live</span>
+        </div>
+        <a href="https://www.citvaani.com" target="_blank" class="card-arrow">Visit CitVaani</a>
+      </div>
+    </div>
   </section>
 
   <!-- VISION STRIP -->
@@ -1000,8 +1155,8 @@
   <!-- STATS ROW -->
   <div class="stats-row">
     <div class="stat-item reveal d1">
-      <div class="stat-num"><span class="o">1</span></div>
-      <div class="stat-lbl">Venture launched — SerenOra Care</div>
+      <div class="stat-num"><span class="o">2</span></div>
+      <div class="stat-lbl">Ventures launched — SerenOra Care &amp; CitVaani</div>
     </div>
     <div class="stat-item reveal d2">
       <div class="stat-num">India<span class="o">.</span></div>
@@ -1072,13 +1227,17 @@
       <a href="mailto:hello@citroha.com" class="contact-email reveal d3">hello@citroha.com</a>
       <br>
       <a href="mailto:hello@citroha.com" class="btn-primary reveal d4" style="display:inline-block;margin-top:0.5rem;">Get in touch →</a>
+      <div class="contact-legal reveal d4">CitRoha Pvt Ltd</div>
     </div>
   </section>
 
   <!-- FOOTER — CitRoha as one word -->
   <footer>
-    <div class="footer-logo">
-      <span class="c">Cit</span><span class="r">Ro</span><span class="h">ha</span>
+    <div class="footer-logo-wrap">
+      <div class="footer-logo">
+        <span class="c">Cit</span><span class="r">Ro</span><span class="h">ha</span>
+      </div>
+      <span class="footer-legal-tag">Pvt Ltd</span>
     </div>
     <div class="footer-note">चित् + रोह · Consciousness Rising · India</div>
     <div class="footer-links">
