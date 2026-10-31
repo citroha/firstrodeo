@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitRoha — Web Development, SEO, Social &amp; Lead Generation</title>
+<meta name="description" content="CitRoha builds the website, the search visibility, the social presence and the lead flow that turn strangers into enquiries. Web development, SEO, social media marketing and lead generation from one team.">
+<meta name="theme-color" content="#04050c">
+<meta property="og:title" content="CitRoha — one partner for the whole growth stack">
+<meta property="og:description" content="Web development, SEO, social media marketing and lead generation, run as one connected system.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "lenis": "/vendor/lenis.mjs" } }</script>
+<style>
+:root {
+  --hero-base:            #04050c;
+  --heading:              #eef0f6;
+  --body-muted:           #b9becf;
+  --body-dim:             #7e869c;
+  --on-media:             #ffffff;
+  --accent:               #37bfff;
+  --accent-2:             #0095ff;
+  --accent-ink:           #00172c;
+  --glass-fill:           rgba(255,255,255,0.08);
+  --glass-border:         rgba(255,255,255,0.16);
+  --surface:              rgba(9,11,20,0.66);
+  --surface-2:            rgba(13,16,28,0.78);
+  --hairline:             rgba(255,255,255,0.10);
+  --scrim:                rgba(4,5,12,0.46);
+  --scrim-strong:         rgba(4,5,12,0.68);
+  --scrim-soft:           rgba(4,5,12,0.12);
+  --veil:                 rgba(4,5,12,0.80);
+  --duration-fast:        150ms;
+  --ease-entrance:        cubic-bezier(0.2, 0, 0, 1);
+  --maxw:                 76rem;
+}
+
+* { margin: 0; box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input, select, textarea { font: inherit; border: 0; }
+body {
+  font-family: "Onest", sans-serif;
+  background: var(--hero-base);
+  color: var(--heading);
+  overflow-x: hidden;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* adaptive rem grid */
+html { font-size: 16px; }
+@media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+@media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+@media (max-width: 1024px) { html { font-size: 1.5625vw;   } }
+@media (max-width: 640px)  { html { font-size: 4.444444vw; } }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- reveals ---------- */
+[data-anim] {
+  opacity: 0;
+  transform: translateY(var(--fy, 1.25rem));
+  transition: opacity 700ms var(--ease-entrance), transform 700ms var(--ease-entrance);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+[data-anim].in { opacity: 1; transform: translateY(0); }
+.word {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.word.in { opacity: 1; transform: translateY(0); }
+.word.accent { color: var(--accent); }
+
+/* ---------- fixed fluid backdrop ---------- */
+.fluid-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(115% 95% at 50% 46%,
+    var(--scrim-strong) 0%, var(--scrim-strong) 24%, var(--scrim) 52%, var(--scrim-soft) 100%);
+}
+.page { position: relative; z-index: 2; }
+
+/* ---------- shared ---------- */
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+@media (min-width: 640px) { .wrap { padding: 0 2.5rem; } }
+
+.section { position: relative; padding: clamp(4rem, 9vw, 8rem) 0; }
+.section-veil {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--veil);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+}
+.eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: var(--accent); opacity: .6; }
+@media (min-width: 640px) { .eyebrow { font-size: 0.8rem; } }
+
+h2 {
+  margin-top: 1.1rem;
+  font-size: 1.85rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+@media (min-width: 640px)  { h2 { font-size: 2.75rem; } }
+@media (min-width: 1024px) { h2 { font-size: 3.25rem; } }
+.lede { margin-top: 1rem; max-width: 46ch; font-size: 1rem; line-height: 1.6; color: var(--body-muted); }
+@media (min-width: 640px) { .lede { font-size: 1.1rem; } }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  height: 2.5rem; border-radius: 9999px; padding: 0 1.125rem;
+  font-size: 0.85rem; font-weight: 500; white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-entrance),
+              transform var(--duration-fast) var(--ease-entrance),
+              border-color var(--duration-fast) var(--ease-entrance);
+}
+@media (min-width: 640px) { .btn { height: 2.75rem; padding: 0 1.375rem; font-size: 0.95rem; } }
+.btn svg { width: 0.95rem; height: 0.95rem; }
+.btn-accent {
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 24px -10px rgba(55,191,255,.7), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-accent:hover { transform: translateY(-1px); }
+.btn-glass {
+  color: var(--heading);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.btn-glass:hover { background: rgba(255,255,255,0.14); }
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; inset-inline: 0; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem;
+}
+@media (min-width: 640px) { .nav { padding: 1.75rem 2.5rem; } }
+.brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-weight: 500; font-size: 1.15rem; color: var(--on-media); letter-spacing: -0.01em;
+}
+.brand svg { width: 1.35rem; height: 1.35rem; color: var(--accent); }
+@media (min-width: 640px) { .brand { font-size: 1.375rem; } .brand svg { width: 1.5rem; height: 1.5rem; } }
+.nav-pill {
+  display: none; position: absolute; left: 50%; transform: translateX(-50%);
+  height: 3rem; align-items: center; gap: 2.25rem;
+  border-radius: 9999px; border: 1px solid var(--glass-border); background: var(--glass-fill);
+  padding: 0 1.75rem; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+@media (min-width: 860px) { .nav-pill { display: flex; } }
+.nav-pill a {
+  font-size: 0.95rem; color: var(--body-muted); white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-entrance);
+}
+.nav-pill a:hover { color: var(--heading); }
+.nav-right { display: flex; align-items: center; gap: 0.6rem; }
+.nav-toggle {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 2.75rem; height: 2.5rem; padding: 0 0.7rem;
+  border-radius: 9999px; border: 1px solid var(--glass-border); background: var(--glass-fill);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+@media (min-width: 860px) { .nav-toggle { display: none; } }
+.nav-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--heading); transition: transform .25s ease, opacity .2s ease; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-panel {
+  display: none; position: absolute; top: calc(100% - 0.25rem); left: 1.25rem; right: 1.25rem;
+  padding: 1rem; border-radius: 1.25rem;
+  background: rgba(6,8,16,0.95); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.85);
+}
+@media (min-width: 640px) { .nav-panel { left: 2.5rem; right: 2.5rem; } }
+.nav-panel.open { display: block; }
+.nav-panel a:not(.btn) {
+  display: block; padding: 0.85rem 0.4rem; font-size: 1rem; color: var(--body-muted);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-panel a:not(.btn):last-of-type { border-bottom: 0; }
+.nav-panel .btn { width: 100%; margin-top: 0.9rem; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100svh; width: 100%; text-align: center; padding: 7.5rem 1.25rem 7rem;
+}
+@media (min-width: 640px) { .hero { padding: 8rem 2.5rem 7rem; } }
+.hero-inner { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 22rem; }
+@media (min-width: 640px)  { .hero-inner { max-width: 40rem; } }
+@media (min-width: 1024px) { .hero-inner { max-width: 70rem; } }
+.hero-wordmark {
+  margin: 0 0 1.75rem; padding-right: .055em;
+  font-size: clamp(4.6rem, 16vw, 13rem); font-weight: 600;
+  line-height: .95; letter-spacing: -.065em;
+  color: var(--accent);
+  background: linear-gradient(160deg, #b1eaff 5%, #37bfff 48%, #008aff 95%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 32px rgba(0,153,255,.24));
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border-radius: 9999px; border: 1px solid var(--glass-border); background: var(--glass-fill);
+  padding: 0.4rem 0.875rem; font-size: 0.72rem; color: var(--body-muted);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.badge i { width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: var(--accent); font-style: normal; }
+@media (min-width: 640px) { .badge { font-size: 0.8rem; } }
+.headline {
+  margin-top: 1.25rem; max-width: 20rem;
+  font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--heading); text-align: center;
+}
+.headline em { font-style: normal; color: var(--accent); }
+@media (min-width: 640px)  { .headline { margin-top: 1.5rem; max-width: 40rem; font-size: 2.5rem; } }
+@media (min-width: 1024px) { .headline { max-width: 46rem; font-size: 3rem; } }
+.subline { margin-top: 1rem; max-width: 20rem; font-size: 1rem; line-height: 1.5; color: var(--body-muted); }
+@media (min-width: 640px)  { .subline { margin-top: 1.25rem; max-width: 34rem; font-size: 1.1rem; } }
+@media (min-width: 1024px) { .subline { max-width: 42rem; font-size: 1.2rem; } }
+.hero-actions { margin-top: 1.75rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+@media (min-width: 640px) { .hero-actions { margin-top: 2.5rem; } }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--body-dim);
+}
+
+/* ---------- services ---------- */
+.grid-services { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 720px)  { .grid-services { grid-template-columns: repeat(2, 1fr); } }
+.card {
+  position: relative; overflow: hidden;
+  padding: 1.75rem; border-radius: 1.25rem;
+  background: var(--surface); border: 1px solid var(--hairline);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: border-color .3s ease, background .3s ease, transform .3s var(--ease-entrance);
+}
+.card:hover { transform: translateY(-3px); border-color: var(--glass-border); background: var(--surface-2); }
+@media (min-width: 640px) { .card { padding: 2.25rem; } }
+.card-num {
+  position: absolute; top: 1.75rem; right: 1.75rem;
+  font-size: 0.75rem; letter-spacing: 0.14em; color: var(--accent); opacity: .85;
+}
+@media (min-width: 640px) { .card-num { top: 2.25rem; right: 2.25rem; } }
+.card h3 { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; }
+@media (min-width: 640px) { .card h3 { font-size: 1.6rem; } }
+.card p { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: var(--body-muted); max-width: 42ch; }
+@media (min-width: 640px) { .card p { font-size: 1rem; } }
+.chips { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  font-size: 0.78rem; color: var(--body-muted);
+  padding: 0.4rem 0.75rem; border-radius: 9999px;
+  border: 1px solid var(--hairline); background: rgba(255,255,255,0.04);
+}
+
+/* ---------- system strip ---------- */
+.system { display: grid; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .system { grid-template-columns: repeat(3, 1fr); } }
+.step {
+  padding: 1.5rem; border-radius: 1.25rem;
+  background: var(--surface); border: 1px solid var(--hairline);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+@media (min-width: 640px) { .step { padding: 1.9rem; } }
+.step-k { font-size: 0.75rem; letter-spacing: 0.14em; color: var(--accent); }
+.step h3 { margin-top: 0.85rem; font-size: 1.2rem; font-weight: 500; }
+.step p { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.6; color: var(--body-muted); }
+
+/* ---------- process ---------- */
+.process { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 0; }
+.prow {
+  display: grid; grid-template-columns: 3rem 1fr; gap: 1rem;
+  padding: 1.5rem 0; border-top: 1px solid var(--hairline);
+}
+@media (min-width: 720px) { .prow { grid-template-columns: 5rem 14rem 1fr; gap: 2rem; padding: 1.9rem 0; } }
+.prow:last-child { border-bottom: 1px solid var(--hairline); }
+.prow-k { font-size: 0.8rem; letter-spacing: 0.14em; color: var(--accent); padding-top: .2rem; }
+.prow h3 { font-size: 1.15rem; font-weight: 500; }
+@media (min-width: 640px) { .prow h3 { font-size: 1.3rem; } }
+.prow p { font-size: 0.95rem; line-height: 1.6; color: var(--body-muted); max-width: 52ch; }
+@media (max-width: 719px) { .prow p { grid-column: 2; margin-top: .5rem; } }
+
+/* ---------- faq ---------- */
+.faq { margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--hairline); }
+.qa { border-bottom: 1px solid var(--hairline); }
+.qa button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.4rem 0; text-align: left; font-size: 1.05rem; font-weight: 500; color: var(--heading);
+}
+@media (min-width: 640px) { .qa button { font-size: 1.2rem; padding: 1.7rem 0; } }
+.qa-mark { flex: none; width: 1.6rem; height: 1.6rem; position: relative; border-radius: 9999px; border: 1px solid var(--hairline); }
+.qa-mark::before, .qa-mark::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 0.7rem; height: 1.5px;
+  background: var(--accent); transform: translate(-50%,-50%); transition: transform .25s var(--ease-entrance);
+}
+.qa-mark::after { transform: translate(-50%,-50%) rotate(90deg); }
+.qa[open] .qa-mark::after { transform: translate(-50%,-50%) rotate(0deg); }
+.qa-body { overflow: hidden; height: 0; transition: height .32s var(--ease-entrance); }
+.qa-body p { padding-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.65; color: var(--body-muted); max-width: 62ch; }
+
+/* ---------- contact ---------- */
+.contact-veil { background: linear-gradient(180deg, var(--veil) 0%, rgba(4,5,12,0.55) 45%, rgba(4,5,12,0.72) 100%); }
+.contact-card {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 1.75rem; border-radius: 1.5rem;
+  background: var(--surface-2); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px -40px rgba(0,0,0,.9);
+}
+@media (min-width: 640px) { .contact-card { padding: 2.5rem; } }
+.form { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .form { grid-template-columns: 1fr 1fr; } }
+.field { display: flex; flex-direction: column; gap: 0.5rem; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.8rem; color: var(--body-muted); }
+.field input, .field select, .field textarea {
+  height: 3rem; padding: 0 1rem; border-radius: 0.85rem;
+  background: rgba(0,0,0,.32); border: 1px solid var(--hairline);
+  color: var(--heading); font-size: 16px; outline: none;
+  transition: border-color var(--duration-fast) var(--ease-entrance);
+  -webkit-appearance: none; appearance: none;
+}
+.field textarea { height: auto; min-height: 7rem; padding: 0.9rem 1rem; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--body-dim); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field select { background-image: linear-gradient(45deg, transparent 50%, var(--body-muted) 50%), linear-gradient(135deg, var(--body-muted) 50%, transparent 50%); background-position: calc(100% - 1.1rem) center, calc(100% - 0.85rem) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.form-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.form-status { font-size: 0.9rem; color: var(--body-muted); }
+.form-status.ok { color: var(--accent); }
+.form-status.err { color: #ffb4a8; }
+
+/* ---------- footer ---------- */
+.footer { position: relative; padding: clamp(3rem, 6vw, 5rem) 0 2rem; }
+.footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; border-top: 1px solid var(--hairline); padding-top: clamp(2rem, 4vw, 3rem); }
+@media (min-width: 720px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; } }
+.footer p { margin-top: 0.9rem; font-size: 0.92rem; line-height: 1.6; color: var(--body-dim); max-width: 34ch; }
+.footer h4 { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--body-dim); }
+.footer ul { list-style: none; margin-top: 1rem; display: grid; gap: 0.7rem; }
+.footer a { font-size: 0.95rem; color: var(--body-muted); transition: color var(--duration-fast) var(--ease-entrance); }
+.footer a:hover { color: var(--heading); }
+.copyright { margin-top: 3rem; text-align: center; font-size: 0.75rem; color: var(--body-dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] { opacity: 1; transform: none; transition: none; }
+  .word { opacity: 1; transform: none !important; transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<noscript><style>[data-anim],.word{opacity:1!important;transform:none!important}</style></noscript><link rel="stylesheet" href="/work.css">
+<script src="/work.js" defer></script>
+</head>
+<body>
+
+<canvas class="fluid-canvas" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="nav" data-anim style="--d:150ms;--fy:-0.75rem">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M2.5 9c2.5 0 2.5 4.2 5 4.2S10 9 12 9s2.5 4.2 5 4.2S19.5 9 21.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M2.5 15c2.5 0 2.5 4.2 5 4.2S10 15 12 15s2.5 4.2 5 4.2S19.5 15 21.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+    CitRoha
+  </a>
+  <nav class="nav-pill">
+    <a href="#services">Services</a>
+    <a href="#work">Our works</a>
+    <a href="#system">The system</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-accent" href="#contact">Let&rsquo;s talk</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-panel" id="navPanel">
+    <a href="#services">Services</a>
+    <a href="#work">Our works</a>
+    <a href="#system">The system</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-accent" href="#contact">Let&rsquo;s talk</a>
+  </div>
+</header>
+
+<div class="page" id="top">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-wordmark">CitRoha</h1>
+      <p class="badge" data-anim style="--d:320ms;--fy:1.25rem"><i></i>Four services. One team.</p>
+
+      <h2 class="headline" data-words data-delay="480" data-stagger="85" data-dur="720" data-from="26">Get found. Get *chosen.*</h2>
+
+      <p class="subline" data-words data-delay="1150" data-stagger="22" data-dur="600" data-from="14">CitRoha builds the website, the search visibility, the social presence and the lead flow that turn strangers into enquiries.</p>
+
+      <div class="hero-actions" data-anim style="--d:1450ms;--fy:1.25rem">
+        <a class="btn btn-accent" href="#contact">Get a free growth audit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-glass" href="#services">See what we do</a>
+      </div>
+    </div>
+    <div class="hero-scroll" data-anim style="--d:1650ms;--fy:1.25rem">Scroll</div>
+  </section>
+
+  <!-- ========================== SERVICES ========================== -->
+  <section class="section" id="services">
+    <div class="section-veil" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow" data-anim>What we do</span>
+      <h2 data-anim style="--d:80ms">Four services that only work properly together</h2>
+      <p class="lede" data-anim style="--d:160ms">A site nobody finds is decoration. Rankings that land on a slow page leak. Social that points nowhere is noise. We run all four as one system, so nothing falls through the gaps between them.</p>
+
+      <div class="grid-services">
+        <article class="card" data-anim style="--d:0ms">
+          <div class="card-num">01</div>
+          <h3>Web development</h3>
+          <p>Fast, findable sites built to convert &mdash; not brochures that sit there looking expensive while the enquiry form goes cold.</p>
+          <div class="chips"><span class="chip">Design &amp; build</span><span class="chip">Landing pages</span><span class="chip">Core Web Vitals</span><span class="chip">CMS</span></div>
+        </article>
+        <article class="card" data-anim style="--d:90ms">
+          <div class="card-num">02</div>
+          <h3>SEO</h3>
+          <p>Technical fixes, content that answers what people actually search, and local visibility that puts you in front of buyers already looking for you.</p>
+          <div class="chips"><span class="chip">Technical SEO</span><span class="chip">Content</span><span class="chip">Local &amp; GMB</span><span class="chip">Reporting</span></div>
+        </article>
+        <article class="card" data-anim style="--d:180ms">
+          <div class="card-num">03</div>
+          <h3>Social media marketing</h3>
+          <p>A feed that builds authority instead of noise, and paid social measured against enquiries rather than likes and impressions.</p>
+          <div class="chips"><span class="chip">Content calendar</span><span class="chip">Paid social</span><span class="chip">Creative</span><span class="chip">Community</span></div>
+        </article>
+        <article class="card" data-anim style="--d:270ms">
+          <div class="card-num">04</div>
+          <h3>Lead generation</h3>
+          <p>Capture, qualify and route every enquiry, so the ones worth your time reach you first instead of sitting unread in an inbox.</p>
+          <div class="chips"><span class="chip">Capture &amp; forms</span><span class="chip">Qualification</span><span class="chip">CRM routing</span><span class="chip">Follow-up</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================== OUR WORKS ========================== -->
+  <section class="section works-section" id="work" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="works-heading">
+        <div><span class="eyebrow">Our works</span>
+          <h2 id="works-title">Distinct brands.<br><span>Different possibilities.</span></h2>
+        </div>
+        <div class="works-intro"><p>A closer look at seven digital experiences, from healthcare and leather exports to fashion, marketing and fitness.</p><span>Explore a project. See the whole picture. <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+      </div>
+      <div class="works-carousel" role="region" aria-roledescription="carousel" aria-label="Project homepages">
+        <div class="works-track" id="works-track" tabindex="0" aria-label="Project previews. Use left and right arrow keys to browse." data-lenis-prevent>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="1 of 7: Chetna Dental Centre">
+            <a class="work-link" href="https://chetnadental.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Chetna Dental Centre (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>chetnadental.com</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/chetna-dental.png" width="1264" height="878" loading="lazy" decoding="async" alt="Chetna Dental Centre homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Dental care</p><h3>Chetna Dental Centre</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="2 of 7: Farhan Exports">
+            <a class="work-link" href="https://farhanexports.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Farhan Exports (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>farhanexports.com</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/farhan-exports.png" width="1264" height="878" loading="lazy" decoding="async" alt="Farhan Exports homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Leather goods manufacturing</p><h3>Farhan Exports</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="3 of 7: Sunday Somewear">
+            <a class="work-link" href="https://sundaysomewear.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sunday Somewear (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>sundaysomewear.com</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/sunday-somewear.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Sunday Somewear homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Fashion & lifestyle</p><h3>Sunday Somewear</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="4 of 7: Kaivalya Digitals">
+            <a class="work-link" href="https://kaivalya-digitals.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Kaivalya Digitals (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>kaivalya-digitals.vercel.app</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/kaivalya-digitals.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Kaivalya Digitals homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Digital marketing</p><h3>Kaivalya Digitals</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="5 of 7: MARAS Studio">
+            <a class="work-link" href="https://mara-studio-six.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit MARAS Studio (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>mara-studio-six.vercel.app</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/maras.png" width="1440" height="1000" loading="lazy" decoding="async" alt="MARAS Studio homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Leather goods & accessories</p><h3>MARAS Studio</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="6 of 7: Dextro’s Brandcrafts">
+            <a class="work-link" href="https://dextros-brandcrafts.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Dextro’s Brandcrafts (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>dextros-brandcrafts.vercel.app</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/dextros-brandcrafts.png" width="1440" height="1000" loading="lazy" decoding="async" alt="Dextro’s Brandcrafts homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Branding & marketing studio</p><h3>Dextro’s Brandcrafts</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+          <article class="work-slide" role="group" aria-roledescription="slide" aria-label="7 of 7: FORM Athletics">
+            <a class="work-link" href="https://form-athletics-vercel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit FORM Athletics (opens in a new tab)">
+              <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>form-athletics-vercel.vercel.app</span><span aria-hidden="true">↗</span></div>
+              <div class="work-image"><img src="/images/work/form-athletics.png" width="1440" height="1000" loading="lazy" decoding="async" alt="FORM Athletics homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-caption"><div><p>Fitness & training</p><h3>FORM Athletics</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+            </a>
+          </article>
+        </div>
+        <div class="works-controls">
+          <div class="works-count"><strong id="work-current">01</strong><span>/ 07</span><span class="works-hint">Swipe to explore</span></div>
+          <div class="works-dots" aria-label="Choose a project">
+            <button type="button" data-work-index="0" aria-label="Show Chetna Dental Centre" aria-controls="works-track" aria-current="true"><span></span></button>
+            <button type="button" data-work-index="1" aria-label="Show Farhan Exports" aria-controls="works-track"><span></span></button>
+            <button type="button" data-work-index="2" aria-label="Show Sunday Somewear" aria-controls="works-track"><span></span></button>
+            <button type="button" data-work-index="3" aria-label="Show Kaivalya Digitals" aria-controls="works-track"><span></span></button>
+            <button type="button" data-work-index="4" aria-label="Show MARAS Studio" aria-controls="works-track"><span></span></button>
+            <button type="button" data-work-index="5" aria-label="Show Dextro’s Brandcrafts" aria-controls="works-track"><span></span></button>
+            <button type="button" data-work-index="6" aria-label="Show FORM Athletics" aria-controls="works-track"><span></span></button>
+          </div>
+          <div class="works-arrows"><button type="button" id="work-prev" aria-label="Previous project" aria-controls="works-track" disabled>←</button><button type="button" id="work-next" aria-label="Next project" aria-controls="works-track">→</button></div>
+          <span class="works-sr" id="work-status" role="status" aria-live="polite" aria-atomic="true">Project 1 of 7: Chetna Dental Centre</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== THE SYSTEM ========================== -->
+  <section class="section" id="system">
+    <div class="section-veil" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow" data-anim>The growth system</span>
+      <h2 data-anim style="--d:80ms">Build. Rank. Convert. One connected system.</h2>
+      <p class="lede" data-anim style="--d:160ms">Most businesses buy these one at a time, from different people, and spend the next year wondering which one isn&rsquo;t working. Run together, each one makes the next cheaper.</p>
+
+      <div class="system">
+        <div class="step" data-anim style="--d:0ms">
+          <div class="step-k">BUILD</div>
+          <h3>A site worth sending traffic to</h3>
+          <p>Fast, clear and built around the enquiry. Everything downstream depends on this being right first.</p>
+        </div>
+        <div class="step" data-anim style="--d:90ms">
+          <div class="step-k">RANK</div>
+          <h3>Visibility where buying happens</h3>
+          <p>Search and social feeding the same pages, so every rupee of attention lands somewhere that converts.</p>
+        </div>
+        <div class="step" data-anim style="--d:180ms">
+          <div class="step-k">CONVERT</div>
+          <h3>Enquiries you can actually work</h3>
+          <p>Captured, qualified and routed &mdash; with the numbers tied back to what you spent to get them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== PROCESS ===========================
+       PLACEHOLDER COPY — replace with how CitRoha actually runs an engagement. -->
+  <section class="section" id="process">
+    <div class="section-veil" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow" data-anim>How we work</span>
+      <h2 data-anim style="--d:80ms">Four steps, in this order, every time</h2>
+      <p class="lede" data-anim style="--d:160ms">No retainer that quietly runs for a year with nothing to show. You always know which step we&rsquo;re on and what it&rsquo;s meant to produce.</p>
+
+      <div class="process">
+        <div class="prow" data-anim style="--d:0ms">
+          <div class="prow-k">01</div><h3>Audit</h3>
+          <p>We pull apart your site, search visibility and enquiry flow, then show you exactly where the leaks are.</p>
+        </div>
+        <div class="prow" data-anim style="--d:70ms">
+          <div class="prow-k">02</div><h3>Plan</h3>
+          <p>A written plan with priorities, timelines and the number we&rsquo;re aiming at &mdash; agreed before any work starts.</p>
+        </div>
+        <div class="prow" data-anim style="--d:140ms">
+          <div class="prow-k">03</div><h3>Build</h3>
+          <p>Site, content, campaigns and capture shipped in order of impact, rather than everything at once and nothing finished.</p>
+        </div>
+        <div class="prow" data-anim style="--d:210ms">
+          <div class="prow-k">04</div><h3>Report</h3>
+          <p>One monthly report in plain language: what moved, what it cost, and what we&rsquo;re doing next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FAQ =============================
+       PLACEHOLDER ANSWERS — check every one against how CitRoha actually works. -->
+  <section class="section" id="faq">
+    <div class="section-veil" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Questions</span>
+      <h2 data-anim style="--d:80ms">The things people ask first</h2>
+
+      <div class="faq" data-anim style="--d:160ms">
+        <div class="qa">
+          <button type="button" aria-expanded="false">Can I start with just one service?<span class="qa-mark" aria-hidden="true"></span></button>
+          <div class="qa-body"><p>Yes. Most engagements start with one thing that&rsquo;s clearly broken. The audit tells you which one that is, and whether the others are worth adding yet.</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">How soon will I see results?<span class="qa-mark" aria-hidden="true"></span></button>
+          <div class="qa-body"><p>Site and capture work shows up immediately. Paid social moves within weeks. SEO is the slow one &mdash; meaningful movement usually takes a few months, and anyone promising faster is guessing.</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">Am I locked into a long contract?<span class="qa-mark" aria-hidden="true"></span></button>
+          <div class="qa-body"><p>No. Retainers run month to month after the initial build. If the reporting doesn&rsquo;t justify the spend, you shouldn&rsquo;t need a contract to keep you.</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">Who actually does the work?<span class="qa-mark" aria-hidden="true"></span></button>
+          <div class="qa-body"><p>The same people you meet. You&rsquo;ll know who is on your account and how to reach them without going through a manager first.</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">What does it cost?<span class="qa-mark" aria-hidden="true"></span></button>
+          <div class="qa-body"><p>It depends on scope, and we&rsquo;ll put a number in writing after the audit rather than before. No package pricing that quietly stops matching what you need.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== CONTACT =========================== -->
+  <section class="section" id="contact">
+    <div class="section-veil contact-veil" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Let&rsquo;s build</span>
+      <h2 data-anim style="--d:80ms">Ready to grow with one partner?</h2>
+      <p class="lede" data-anim style="--d:160ms">Tell us where you&rsquo;re headed and we&rsquo;ll come back with a short written audit of your site and search visibility. No deck, no pitch call required.</p>
+
+      <div class="contact-card" data-anim style="--d:240ms">
+
+        <form class="form" id="leadForm" method="POST" action="/api/enquiries">
+<div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="f-website-url">Leave this blank</label><input id="f-website-url" name="website_url" tabindex="-1" autocomplete="off"></div>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" maxlength="100" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+          </div>
+          <div class="field">
+            <label for="f-business">Business</label>
+            <input id="f-business" maxlength="160" name="business" type="text" autocomplete="organization" placeholder="Company or brand" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" maxlength="254" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone <span style="color:var(--body-dim)">(optional)</span></label>
+            <input id="f-phone" maxlength="40" name="phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000">
+          </div>
+          <div class="field full">
+            <label for="f-service">What do you need help with?</label>
+            <select id="f-service" name="service">
+              <option>Not sure yet &mdash; start with an audit</option>
+              <option>Web development</option>
+              <option>SEO</option>
+              <option>Social media marketing</option>
+              <option>Lead generation</option>
+              <option>All four</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-message">What&rsquo;s not working right now?</label>
+            <textarea id="f-message" maxlength="4000" name="message" placeholder="Website URL, what you've tried, and what you'd like to be different in three months."></textarea>
+          </div>
+          <p class="field full" style="color:var(--body-muted);font-size:14px;line-height:1.6">We’ll use these details to respond to your enquiry. Please don’t include sensitive personal information.</p>
+<div class="form-actions">
+            <button class="btn btn-accent" type="submit">Send it over
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== FOOTER =========================== -->
+  <footer class="footer">
+    <div class="section-veil" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2.5 9c2.5 0 2.5 4.2 5 4.2S10 9 12 9s2.5 4.2 5 4.2S19.5 9 21.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M2.5 15c2.5 0 2.5 4.2 5 4.2S10 15 12 15s2.5 4.2 5 4.2S19.5 15 21.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+            CitRoha
+          </a>
+          <p>Web development, SEO, social media marketing and lead generation &mdash; run as one connected system.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Web development</a></li>
+            <li><a href="#services">SEO</a></li>
+            <li><a href="#services">Social media marketing</a></li>
+            <li><a href="#services">Lead generation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#work">Our works</a></li>
+            <li><a href="#system">The system</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <!-- TODO: real email address -->
+            <li><a href="mailto:hello@citroha.com">hello@citroha.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">&copy; <span id="year">2026</span> CitRoha. All rights reserved.</div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/enquiry.js" defer></script>
+<script type="module">
+import Lenis from "lenis";
+
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (!REDUCED) {
+  lenis = new Lenis({ smoothWheel: true });
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -20 });
+    });
+  });
+}
+
+/* ---------- word splitting (hero only) ---------- */
+function splitWords(el) {
+  const baseDelay = +el.dataset.delay || 0;
+  const stagger   = +el.dataset.stagger || 0;
+  const duration  = +el.dataset.dur || 700;
+  const fromY     = +el.dataset.from || 0;
+  const tokens = el.textContent.trim().split(/\s+/);
+  el.textContent = "";
+  let i = 0;
+  tokens.forEach((token) => {
+    if (token === "|") { el.appendChild(document.createElement("br")); return; }
+    const accent = token.startsWith("*") && token.endsWith("*");
+    const span = document.createElement("span");
+    span.className = accent ? "word accent" : "word";
+    span.textContent = accent ? token.slice(1, -1) : token;
+    span.style.transform = "translateY(" + fromY + "px)";
+    span.style.transitionDuration = duration + "ms";
+    span.style.transitionDelay = (baseDelay + i * stagger) + "ms";
+    el.appendChild(span);
+    el.appendChild(document.createTextNode(" "));
+    i++;
+  });
+}
+document.querySelectorAll("[data-words]").forEach(splitWords);
+
+/* ---------- entrance: hero on load, the rest on scroll ---------- */
+const heroScope = (el) => el.closest(".hero") !== null || el.closest(".nav") !== null;
+const onLoad = [...document.querySelectorAll("[data-anim]")].filter(heroScope);
+const onScroll = [...document.querySelectorAll("[data-anim]")].filter(el => !heroScope(el));
+
+if (REDUCED) {
+  document.querySelectorAll("[data-anim], .word").forEach(el => el.classList.add("in"));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  onScroll.forEach(el => io.observe(el));
+
+  /* Arm the hero on the first frame and boot the fluid on the next, so shader
+     compilation can never delay the content stagger. */
+  requestAnimationFrame(() => {
+    onLoad.forEach(el => el.classList.add("in"));
+    document.querySelectorAll(".word").forEach(el => el.classList.add("in"));
+    requestAnimationFrame(bootFluid);
+  });
+}
+if (REDUCED) requestAnimationFrame(bootFluid);
+
+/* ---------- mobile menu ---------- */
+const navToggle = document.getElementById("navToggle");
+const navPanel  = document.getElementById("navPanel");
+if (navToggle && navPanel) {
+  const setOpen = (open) => {
+    navPanel.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  navToggle.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!navPanel.classList.contains("open")); });
+  navPanel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("click", (e) => {
+    if (!navPanel.contains(e.target) && !navToggle.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+}
+
+/* ---------- FAQ ---------- */
+const qaList = [...document.querySelectorAll(".qa")];
+qaList.forEach(qa => {
+  const btn = qa.querySelector("button");
+  const body = qa.querySelector(".qa-body");
+  const close = (item) => {
+    item.removeAttribute("open");
+    item.querySelector("button").setAttribute("aria-expanded", "false");
+    item.querySelector(".qa-body").style.height = "0px";
+  };
+  btn.addEventListener("click", () => {
+    const wasOpen = qa.hasAttribute("open");
+    qaList.forEach(other => { if (other !== qa && other.hasAttribute("open")) close(other); });
+    if (wasOpen) { close(qa); return; }
+    qa.setAttribute("open", "");
+    btn.setAttribute("aria-expanded", "true");
+    body.style.height = body.scrollHeight + "px";
+  });
+});
+window.addEventListener("resize", () => {
+  qaList.forEach(qa => {
+    if (qa.hasAttribute("open")) {
+      const body = qa.querySelector(".qa-body");
+      body.style.height = "auto";
+      const h = body.scrollHeight;
+      body.style.height = h + "px";
+    }
+  });
+});
+
+/* Enquiry capture is loaded independently in enquiry.js. */
+
+function bootFluid() {
+  const c = document.querySelector("canvas");
+  if (c) fluidSimulation(c);
+}
+
+/* ------------------------------------------------------------------
+   WebGL fluid simulation — Pavel Dobryakov's solver (MIT).
+   ------------------------------------------------------------------ */
+function fluidSimulation(canvas) {
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+
+    let config = {
+        SIM_RESOLUTION: 200,
+        DYE_RESOLUTION: 512,
+        DENSITY_DISSIPATION: 0.958, // trails fade so idle swirls stay dynamic, not saturated
+        VELOCITY_DISSIPATION: 0.96,
+        PRESSURE_DISSIPATION: 0.8,
+        PRESSURE_ITERATIONS: 20,
+        CURL: 42,                   // extra swirl for the marbled look
+        SPLAT_RADIUS: 0.22,         // fatter ink blobs
+        SHADING: true,
+        COLORFUL: true,
+        PAUSED: false,
+        BACK_COLOR: { r: 4, g: 5, b: 12 }, // deep near-black base (immersive)
+        TRANSPARENT: false,
+        BLOOM: false,
+        BLOOM_ITERATIONS: 8,
+        BLOOM_RESOLUTION: 256,
+        BLOOM_INTENSITY: 0.8,
+        BLOOM_THRESHOLD: 0.8,
+        BLOOM_SOFT_KNEE: 0.7
+    }
+
+    function pointerPrototype() {
+        this.id = -1;
+        this.x = 0;
+        this.y = 0;
+        this.dx = 0;
+        this.dy = 0;
+        this.down = false;
+        this.moved = false;
+        this.color = [30, 0, 300];
+    }
+
+    let pointers = [];
+    let splatStack = [];
+    let bloomFramebuffers = [];
+    pointers.push(new pointerPrototype());
+
+    const { gl, ext } = getWebGLContext(canvas);
+
+    if (isMobile())
+        config.SHADING = false;
+    if (!ext.supportLinearFiltering) {
+        config.SHADING = false;
+        config.BLOOM = false;
+    }
+
+    function getWebGLContext(canvas) {
+        const params = { alpha: true, depth: false, stencil: false, antialias: false, preserveDrawingBuffer: false };
+
+        let gl = canvas.getContext('webgl2', params);
+        const isWebGL2 = !!gl;
+        if (!isWebGL2)
+            gl = canvas.getContext('webgl', params) || canvas.getContext('experimental-webgl', params);
+
+        let halfFloat;
+        let supportLinearFiltering;
+        if (isWebGL2) {
+            gl.getExtension('EXT_color_buffer_float');
+            supportLinearFiltering = gl.getExtension('OES_texture_float_linear');
+        } else {
+            halfFloat = gl.getExtension('OES_texture_half_float');
+            supportLinearFiltering = gl.getExtension('OES_texture_half_float_linear');
+        }
+
+        gl.clearColor(0.0, 0.0, 0.0, 1.0);
+
+        const halfFloatTexType = isWebGL2 ? gl.HALF_FLOAT : halfFloat.HALF_FLOAT_OES;
+        let formatRGBA;
+        let formatRG;
+        let formatR;
+
+        if (isWebGL2) {
+            formatRGBA = getSupportedFormat(gl, gl.RGBA16F, gl.RGBA, halfFloatTexType);
+            formatRG = getSupportedFormat(gl, gl.RG16F, gl.RG, halfFloatTexType);
+            formatR = getSupportedFormat(gl, gl.R16F, gl.RED, halfFloatTexType);
+        }
+        else {
+            formatRGBA = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
+            formatRG = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
+            formatR = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
+        }
+
+        return {
+            gl,
+            ext: {
+                formatRGBA,
+                formatRG,
+                formatR,
+                halfFloatTexType,
+                supportLinearFiltering
+            }
+        };
+    }
+
+    function getSupportedFormat(gl, internalFormat, format, type) {
+        if (!supportRenderTextureFormat(gl, internalFormat, format, type)) {
+            switch (internalFormat) {
+                case gl.R16F:
+                    return getSupportedFormat(gl, gl.RG16F, gl.RG, type);
+                case gl.RG16F:
+                    return getSupportedFormat(gl, gl.RGBA16F, gl.RGBA, type);
+                default:
+                    return null;
+            }
+        }
+
+        return {
+            internalFormat,
+            format
+        }
+    }
+
+    function supportRenderTextureFormat(gl, internalFormat, format, type) {
+        let texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, 4, 4, 0, format, type, null);
+
+        let fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+
+        const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+        if (status != gl.FRAMEBUFFER_COMPLETE)
+            return false;
+        return true;
+    }
+
+    function clamp01(input) {
+        return Math.min(Math.max(input, 0), 1);
+    }
+
+    function isMobile() {
+        return /Mobi|Android/i.test(navigator.userAgent);
+    }
+
+    class GLProgram {
+        constructor(vertexShader, fragmentShader) {
+            this.uniforms = {};
+            this.program = gl.createProgram();
+
+            gl.attachShader(this.program, vertexShader);
+            gl.attachShader(this.program, fragmentShader);
+            gl.linkProgram(this.program);
+
+            if (!gl.getProgramParameter(this.program, gl.LINK_STATUS))
+                throw gl.getProgramInfoLog(this.program);
+
+            const uniformCount = gl.getProgramParameter(this.program, gl.ACTIVE_UNIFORMS);
+            for (let i = 0; i < uniformCount; i++) {
+                const uniformName = gl.getActiveUniform(this.program, i).name;
+                this.uniforms[uniformName] = gl.getUniformLocation(this.program, uniformName);
+            }
+        }
+
+        bind() {
+            gl.useProgram(this.program);
+        }
+    }
+
+    function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+            throw gl.getShaderInfoLog(shader);
+
+        return shader;
+    };
+
+    const baseVertexShader = compileShader(gl.VERTEX_SHADER, `
+        precision highp float;
+        attribute vec2 aPosition;
+        varying vec2 vUv;
+        varying vec2 vL;
+        varying vec2 vR;
+        varying vec2 vT;
+        varying vec2 vB;
+        uniform vec2 texelSize;
+        void main () {
+            vUv = aPosition * 0.5 + 0.5;
+            vL = vUv - vec2(texelSize.x, 0.0);
+            vR = vUv + vec2(texelSize.x, 0.0);
+            vT = vUv + vec2(0.0, texelSize.y);
+            vB = vUv - vec2(0.0, texelSize.y);
+            gl_Position = vec4(aPosition, 0.0, 1.0);
+        }
+    `);
+
+    const clearShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying highp vec2 vUv;
+        uniform sampler2D uTexture;
+        uniform float value;
+        void main () {
+            gl_FragColor = value * texture2D(uTexture, vUv);
+        }
+    `);
+
+    const colorShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        uniform vec4 color;
+        void main () {
+            gl_FragColor = color;
+        }
+    `);
+
+    const backgroundShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uTexture;
+        uniform float aspectRatio;
+        #define SCALE 25.0
+        void main () {
+            vec2 uv = floor(vUv * SCALE * vec2(aspectRatio, 1.0));
+            float v = mod(uv.x + uv.y, 2.0);
+            v = v * 0.1 + 0.8;
+            gl_FragColor = vec4(vec3(v), 1.0);
+        }
+    `);
+
+    const displayShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uTexture;
+        void main () {
+            vec3 C = texture2D(uTexture, vUv).rgb;
+            float a = max(C.r, max(C.g, C.b));
+            gl_FragColor = vec4(C, a);
+        }
+    `);
+
+    const displayBloomShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uTexture;
+        uniform sampler2D uBloom;
+        uniform sampler2D uDithering;
+        uniform vec2 ditherScale;
+        void main () {
+            vec3 C = texture2D(uTexture, vUv).rgb;
+            vec3 bloom = texture2D(uBloom, vUv).rgb;
+            vec3 noise = texture2D(uDithering, vUv * ditherScale).rgb;
+            noise = noise * 2.0 - 1.0;
+            bloom += noise / 800.0;
+            bloom = pow(bloom.rgb, vec3(1.0 / 2.2));
+            C += bloom;
+            float a = max(C.r, max(C.g, C.b));
+            gl_FragColor = vec4(C, a);
+        }
+    `);
+
+    const displayShadingShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        varying vec2 vL;
+        varying vec2 vR;
+        varying vec2 vT;
+        varying vec2 vB;
+        uniform sampler2D uTexture;
+        uniform vec2 texelSize;
+        void main () {
+            vec3 L = texture2D(uTexture, vL).rgb;
+            vec3 R = texture2D(uTexture, vR).rgb;
+            vec3 T = texture2D(uTexture, vT).rgb;
+            vec3 B = texture2D(uTexture, vB).rgb;
+            vec3 C = texture2D(uTexture, vUv).rgb;
+            float dx = length(R) - length(L);
+            float dy = length(T) - length(B);
+            vec3 n = normalize(vec3(dx, dy, length(texelSize)));
+            vec3 l = vec3(0.0, 0.0, 1.0);
+            float diffuse = clamp(dot(n, l) + 0.7, 0.7, 1.0);
+            C.rgb *= diffuse;
+            float a = max(C.r, max(C.g, C.b));
+            gl_FragColor = vec4(C, a);
+        }
+    `);
+
+    const displayBloomShadingShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        varying vec2 vL;
+        varying vec2 vR;
+        varying vec2 vT;
+        varying vec2 vB;
+        uniform sampler2D uTexture;
+        uniform sampler2D uBloom;
+        uniform sampler2D uDithering;
+        uniform vec2 ditherScale;
+        uniform vec2 texelSize;
+        void main () {
+            vec3 L = texture2D(uTexture, vL).rgb;
+            vec3 R = texture2D(uTexture, vR).rgb;
+            vec3 T = texture2D(uTexture, vT).rgb;
+            vec3 B = texture2D(uTexture, vB).rgb;
+            vec3 C = texture2D(uTexture, vUv).rgb;
+            float dx = length(R) - length(L);
+            float dy = length(T) - length(B);
+            vec3 n = normalize(vec3(dx, dy, length(texelSize)));
+            vec3 l = vec3(0.0, 0.0, 1.0);
+            float diffuse = clamp(dot(n, l) + 0.7, 0.7, 1.0);
+            C *= diffuse;
+            vec3 bloom = texture2D(uBloom, vUv).rgb;
+            vec3 noise = texture2D(uDithering, vUv * ditherScale).rgb;
+            noise = noise * 2.0 - 1.0;
+            bloom += noise / 800.0;
+            bloom = pow(bloom.rgb, vec3(1.0 / 2.2));
+            C += bloom;
+            float a = max(C.r, max(C.g, C.b));
+            gl_FragColor = vec4(C, a);
+        }
+    `);
+
+    const bloomPrefilterShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uTexture;
+        uniform vec3 curve;
+        uniform float threshold;
+        void main () {
+            vec3 c = texture2D(uTexture, vUv).rgb;
+            float br = max(c.r, max(c.g, c.b));
+            float rq = clamp(br - curve.x, 0.0, curve.y);
+            rq = curve.z * rq * rq;
+            c *= max(rq, br - threshold) / max(br, 0.0001);
+            gl_FragColor = vec4(c, 0.0);
+        }
+    `);
+
+    const bloomBlurShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying vec2 vL;
+        varying vec2 vR;
+        varying vec2 vT;
+        varying vec2 vB;
+        uniform sampler2D uTexture;
+        void main () {
+            vec4 sum = vec4(0.0);
+            sum += texture2D(uTexture, vL);
+            sum += texture2D(uTexture, vR);
+            sum += texture2D(uTexture, vT);
+            sum += texture2D(uTexture, vB);
+            sum *= 0.25;
+            gl_FragColor = sum;
+        }
+    `);
+
+    const bloomFinalShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying vec2 vL;
+        varying vec2 vR;
+        varying vec2 vT;
+        varying vec2 vB;
+        uniform sampler2D uTexture;
+        uniform float intensity;
+        void main () {
+            vec4 sum = vec4(0.0);
+            sum += texture2D(uTexture, vL);
+            sum += texture2D(uTexture, vR);
+            sum += texture2D(uTexture, vT);
+            sum += texture2D(uTexture, vB);
+            sum *= 0.25;
+            gl_FragColor = sum * intensity;
+        }
+    `);
+
+    const splatShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uTarget;
+        uniform float aspectRatio;
+        uniform vec3 color;
+        uniform vec2 point;
+        uniform float radius;
+        void main () {
+            vec2 p = vUv - point.xy;
+            p.x *= aspectRatio;
+            vec3 splat = exp(-dot(p, p) / radius) * color;
+            vec3 base = texture2D(uTarget, vUv).xyz;
+            gl_FragColor = vec4(base + splat, 1.0);
+        }
+    `);
+
+    const advectionManualFilteringShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uVelocity;
+        uniform sampler2D uSource;
+        uniform vec2 texelSize;
+        uniform vec2 dyeTexelSize;
+        uniform float dt;
+        uniform float dissipation;
+        vec4 bilerp (sampler2D sam, vec2 uv, vec2 tsize) {
+            vec2 st = uv / tsize - 0.5;
+            vec2 iuv = floor(st);
+            vec2 fuv = fract(st);
+            vec4 a = texture2D(sam, (iuv + vec2(0.5, 0.5)) * tsize);
+            vec4 b = texture2D(sam, (iuv + vec2(1.5, 0.5)) * tsize);
+            vec4 c = texture2D(sam, (iuv + vec2(0.5, 1.5)) * tsize);
+            vec4 d = texture2D(sam, (iuv + vec2(1.5, 1.5)) * tsize);
+            return mix(mix(a, b, fuv.x), mix(c, d, fuv.x), fuv.y);
+        }
+        void main () {
+            vec2 coord = vUv - dt * bilerp(uVelocity, vUv, texelSize).xy * texelSize;
+            gl_FragColor = dissipation * bilerp(uSource, coord, dyeTexelSize);
+            gl_FragColor.a = 1.0;
+        }
+    `);
+
+    const advectionShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        uniform sampler2D uVelocity;
+        uniform sampler2D uSource;
+        uniform vec2 texelSize;
+        uniform float dt;
+        uniform float dissipation;
+        void main () {
+            vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;
+            gl_FragColor = dissipation * texture2D(uSource, coord);
+            gl_FragColor.a = 1.0;
+        }
+    `);
+
+    const divergenceShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying highp vec2 vUv;
+        varying highp vec2 vL;
+        varying highp vec2 vR;
+        varying highp vec2 vT;
+        varying highp vec2 vB;
+        uniform sampler2D uVelocity;
+        void main () {
+            float L = texture2D(uVelocity, vL).x;
+            float R = texture2D(uVelocity, vR).x;
+            float T = texture2D(uVelocity, vT).y;
+            float B = texture2D(uVelocity, vB).y;
+            vec2 C = texture2D(uVelocity, vUv).xy;
+            if (vL.x < 0.0) { L = -C.x; }
+            if (vR.x > 1.0) { R = -C.x; }
+            if (vT.y > 1.0) { T = -C.y; }
+            if (vB.y < 0.0) { B = -C.y; }
+            float div = 0.5 * (R - L + T - B);
+            gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+        }
+    `);
+
+    const curlShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying highp vec2 vUv;
+        varying highp vec2 vL;
+        varying highp vec2 vR;
+        varying highp vec2 vT;
+        varying highp vec2 vB;
+        uniform sampler2D uVelocity;
+        void main () {
+            float L = texture2D(uVelocity, vL).y;
+            float R = texture2D(uVelocity, vR).y;
+            float T = texture2D(uVelocity, vT).x;
+            float B = texture2D(uVelocity, vB).x;
+            float vorticity = R - L - T + B;
+            gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
+        }
+    `);
+
+    const vorticityShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+        varying vec2 vUv;
+        varying vec2 vL;
+        varying vec2 vR;
+        varying vec2 vT;
+        varying vec2 vB;
+        uniform sampler2D uVelocity;
+        uniform sampler2D uCurl;
+        uniform float curl;
+        uniform float dt;
+        void main () {
+            float L = texture2D(uCurl, vL).x;
+            float R = texture2D(uCurl, vR).x;
+            float T = texture2D(uCurl, vT).x;
+            float B = texture2D(uCurl, vB).x;
+            float C = texture2D(uCurl, vUv).x;
+            vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+            force /= length(force) + 0.0001;
+            force *= curl * C;
+            force.y *= -1.0;
+            vec2 vel = texture2D(uVelocity, vUv).xy;
+            gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
+        }
+    `);
+
+    const pressureShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying highp vec2 vUv;
+        varying highp vec2 vL;
+        varying highp vec2 vR;
+        varying highp vec2 vT;
+        varying highp vec2 vB;
+        uniform sampler2D uPressure;
+        uniform sampler2D uDivergence;
+        vec2 boundary (vec2 uv) {
+            return uv;
+        }
+        void main () {
+            float L = texture2D(uPressure, boundary(vL)).x;
+            float R = texture2D(uPressure, boundary(vR)).x;
+            float T = texture2D(uPressure, boundary(vT)).x;
+            float B = texture2D(uPressure, boundary(vB)).x;
+            float C = texture2D(uPressure, vUv).x;
+            float divergence = texture2D(uDivergence, vUv).x;
+            float pressure = (L + R + B + T - divergence) * 0.25;
+            gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
+        }
+    `);
+
+    const gradientSubtractShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        precision mediump sampler2D;
+        varying highp vec2 vUv;
+        varying highp vec2 vL;
+        varying highp vec2 vR;
+        varying highp vec2 vT;
+        varying highp vec2 vB;
+        uniform sampler2D uPressure;
+        uniform sampler2D uVelocity;
+        vec2 boundary (vec2 uv) {
+            return uv;
+        }
+        void main () {
+            float L = texture2D(uPressure, boundary(vL)).x;
+            float R = texture2D(uPressure, boundary(vR)).x;
+            float T = texture2D(uPressure, boundary(vT)).x;
+            float B = texture2D(uPressure, boundary(vB)).x;
+            vec2 velocity = texture2D(uVelocity, vUv).xy;
+            velocity.xy -= vec2(R - L, T - B);
+            gl_FragColor = vec4(velocity, 0.0, 1.0);
+        }
+    `);
+
+    const blit = (() => {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(0);
+
+        return (destination) => {
+            gl.bindFramebuffer(gl.FRAMEBUFFER, destination);
+            gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+        }
+    })();
+
+    let simWidth;
+    let simHeight;
+    let dyeWidth;
+    let dyeHeight;
+    let density;
+    let velocity;
+    let divergence;
+    let curl;
+    let pressure;
+    let bloom;
+
+    let ditheringTexture = createNoiseTexture(256);
+
+    const clearProgram = new GLProgram(baseVertexShader, clearShader);
+    const colorProgram = new GLProgram(baseVertexShader, colorShader);
+    const backgroundProgram = new GLProgram(baseVertexShader, backgroundShader);
+    const displayProgram = new GLProgram(baseVertexShader, displayShader);
+    const displayBloomProgram = new GLProgram(baseVertexShader, displayBloomShader);
+    const displayShadingProgram = new GLProgram(baseVertexShader, displayShadingShader);
+    const displayBloomShadingProgram = new GLProgram(baseVertexShader, displayBloomShadingShader);
+    const bloomPrefilterProgram = new GLProgram(baseVertexShader, bloomPrefilterShader);
+    const bloomBlurProgram = new GLProgram(baseVertexShader, bloomBlurShader);
+    const bloomFinalProgram = new GLProgram(baseVertexShader, bloomFinalShader);
+    const splatProgram = new GLProgram(baseVertexShader, splatShader);
+    const advectionProgram = new GLProgram(baseVertexShader, ext.supportLinearFiltering ? advectionShader : advectionManualFilteringShader);
+    const divergenceProgram = new GLProgram(baseVertexShader, divergenceShader);
+    const curlProgram = new GLProgram(baseVertexShader, curlShader);
+    const vorticityProgram = new GLProgram(baseVertexShader, vorticityShader);
+    const pressureProgram = new GLProgram(baseVertexShader, pressureShader);
+    const gradienSubtractProgram = new GLProgram(baseVertexShader, gradientSubtractShader);
+
+    function initFramebuffers() {
+        let simRes = getResolution(config.SIM_RESOLUTION);
+        let dyeRes = getResolution(config.DYE_RESOLUTION);
+
+        simWidth = simRes.width;
+        simHeight = simRes.height;
+        dyeWidth = dyeRes.width;
+        dyeHeight = dyeRes.height;
+
+        const texType = ext.halfFloatTexType;
+        const rgba = ext.formatRGBA;
+        const rg = ext.formatRG;
+        const r = ext.formatR;
+        const filtering = ext.supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
+
+        if (density == null)
+            density = createDoubleFBO(dyeWidth, dyeHeight, rgba.internalFormat, rgba.format, texType, filtering);
+        else
+            density = resizeDoubleFBO(density, dyeWidth, dyeHeight, rgba.internalFormat, rgba.format, texType, filtering);
+
+        if (velocity == null)
+            velocity = createDoubleFBO(simWidth, simHeight, rg.internalFormat, rg.format, texType, filtering);
+        else
+            velocity = resizeDoubleFBO(velocity, simWidth, simHeight, rg.internalFormat, rg.format, texType, filtering);
+
+        divergence = createFBO(simWidth, simHeight, r.internalFormat, r.format, texType, gl.NEAREST);
+        curl = createFBO(simWidth, simHeight, r.internalFormat, r.format, texType, gl.NEAREST);
+        pressure = createDoubleFBO(simWidth, simHeight, r.internalFormat, r.format, texType, gl.NEAREST);
+
+        initBloomFramebuffers();
+    }
+
+    function initBloomFramebuffers() {
+        let res = getResolution(config.BLOOM_RESOLUTION);
+
+        const texType = ext.halfFloatTexType;
+        const rgba = ext.formatRGBA;
+        const filtering = ext.supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
+
+        bloom = createFBO(res.width, res.height, rgba.internalFormat, rgba.format, texType, filtering);
+
+        bloomFramebuffers.length = 0;
+        for (let i = 0; i < config.BLOOM_ITERATIONS; i++) {
+            let width = res.width >> (i + 1);
+            let height = res.height >> (i + 1);
+
+            if (width < 2 || height < 2) break;
+
+            let fbo = createFBO(width, height, rgba.internalFormat, rgba.format, texType, filtering);
+            bloomFramebuffers.push(fbo);
+        }
+    }
+
+    function createFBO(w, h, internalFormat, format, type, param) {
+        gl.activeTexture(gl.TEXTURE0);
+        let texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, param);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, param);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, w, h, 0, format, type, null);
+
+        let fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+        gl.viewport(0, 0, w, h);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        return {
+            texture,
+            fbo,
+            width: w,
+            height: h,
+            attach(id) {
+                gl.activeTexture(gl.TEXTURE0 + id);
+                gl.bindTexture(gl.TEXTURE_2D, texture);
+                return id;
+            }
+        };
+    }
+
+    function createDoubleFBO(w, h, internalFormat, format, type, param) {
+        let fbo1 = createFBO(w, h, internalFormat, format, type, param);
+        let fbo2 = createFBO(w, h, internalFormat, format, type, param);
+
+        return {
+            get read() { return fbo1; },
+            set read(value) { fbo1 = value; },
+            get write() { return fbo2; },
+            set write(value) { fbo2 = value; },
+            swap() {
+                let temp = fbo1;
+                fbo1 = fbo2;
+                fbo2 = temp;
+            }
+        }
+    }
+
+    function resizeFBO(target, w, h, internalFormat, format, type, param) {
+        let newFBO = createFBO(w, h, internalFormat, format, type, param);
+        clearProgram.bind();
+        gl.uniform1i(clearProgram.uniforms.uTexture, target.attach(0));
+        gl.uniform1f(clearProgram.uniforms.value, 1);
+        blit(newFBO.fbo);
+        return newFBO;
+    }
+
+    function resizeDoubleFBO(target, w, h, internalFormat, format, type, param) {
+        target.read = resizeFBO(target.read, w, h, internalFormat, format, type, param);
+        target.write = createFBO(w, h, internalFormat, format, type, param);
+        return target;
+    }
+
+    // Procedural noise for dithering (replaces the external LDR texture).
+    function createNoiseTexture(size) {
+        const data = new Uint8Array(size * size * 3);
+        for (let i = 0; i < data.length; i++)
+            data[i] = Math.floor(Math.random() * 256);
+        let texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, size, size, 0, gl.RGB, gl.UNSIGNED_BYTE, data);
+        return {
+            texture,
+            width: size,
+            height: size,
+            attach(id) {
+                gl.activeTexture(gl.TEXTURE0 + id);
+                gl.bindTexture(gl.TEXTURE_2D, texture);
+                return id;
+            }
+        };
+    }
+
+    initFramebuffers();
+    // Strong entrance: a dense burst plus several rapid follow-up waves
+    // (drained one-per-frame by input() via splatStack).
+    multipleSplats(34);
+    for (let i = 0; i < 8; i++)
+        splatStack.push(10 + parseInt(Math.random() * 10));
+
+    let lastColorChangeTime = Date.now();
+    let virtualSeeded = false;
+    let orbitAngle = 0;
+    let vPrevX = 0, vPrevY = 0;
+    let virtualColor = null;
+    let lastVColorTime = 0;
+    const engineStart = Date.now();
+    const ORBIT_RADIUS = 300;      // px — the auto-cursor circles the centre at this radius
+    const ORBIT_SPEED = 0.026;     // rad/frame (~4 s per loop)
+    const ORBIT_START_DELAY = 700; // ms after load before the auto-cursor begins (burst plays first)
+
+    let rafHandle = 0;
+    let destroyed = false;
+
+    update();
+
+    function update() {
+        if (destroyed) return;
+        resizeCanvas();
+        driveVirtualPointer();
+        input();
+        if (!config.PAUSED)
+            step(0.016);
+        render(null);
+        rafHandle = requestAnimationFrame(update);
+    }
+
+    // An invisible auto-cursor orbits the centre FOREVER, independent of the real
+    // pointer, splatting bright ink along a gently breathing orbit. Starts a beat
+    // after load so the burst plays first.
+    function driveVirtualPointer() {
+        if (Date.now() - engineStart < ORBIT_START_DELAY)
+            return;
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const base = Math.min(ORBIT_RADIUS, canvas.width * 0.35, canvas.height * 0.35);
+        const r = base * (0.72 + 0.28 * Math.sin(orbitAngle * 0.37));
+        orbitAngle += ORBIT_SPEED;
+        const x = cx + Math.cos(orbitAngle) * r;
+        const y = cy + Math.sin(orbitAngle) * r;
+        if (!virtualSeeded) {
+            virtualSeeded = true;
+            vPrevX = x;
+            vPrevY = y;
+            return;
+        }
+        if (!virtualColor || Date.now() - lastVColorTime > 120) {
+            virtualColor = generateColor();
+            virtualColor.r *= 3.2;
+            virtualColor.g *= 3.2;
+            virtualColor.b *= 3.2;
+            lastVColorTime = Date.now();
+        }
+        const dx = (x - vPrevX) * 9.0;
+        const dy = (y - vPrevY) * 9.0;
+        vPrevX = x;
+        vPrevY = y;
+        splat(x, y, dx, dy, virtualColor);
+    }
+
+    function input() {
+        if (splatStack.length > 0)
+            multipleSplats(splatStack.pop());
+
+        for (let i = 0; i < pointers.length; i++) {
+            const p = pointers[i];
+            if (p.moved) {
+                splat(p.x, p.y, p.dx, p.dy, p.color);
+                p.moved = false;
+            }
+        }
+
+        if (!config.COLORFUL)
+            return;
+
+        if (lastColorChangeTime + 100 < Date.now()) {
+            lastColorChangeTime = Date.now();
+            for (let i = 0; i < pointers.length; i++) {
+                const p = pointers[i];
+                p.color = generateColor();
+            }
+        }
+    }
+
+    function step(dt) {
+        gl.disable(gl.BLEND);
+        gl.viewport(0, 0, simWidth, simHeight);
+
+        curlProgram.bind();
+        gl.uniform2f(curlProgram.uniforms.texelSize, 1.0 / simWidth, 1.0 / simHeight);
+        gl.uniform1i(curlProgram.uniforms.uVelocity, velocity.read.attach(0));
+        blit(curl.fbo);
+
+        vorticityProgram.bind();
+        gl.uniform2f(vorticityProgram.uniforms.texelSize, 1.0 / simWidth, 1.0 / simHeight);
+        gl.uniform1i(vorticityProgram.uniforms.uVelocity, velocity.read.attach(0));
+        gl.uniform1i(vorticityProgram.uniforms.uCurl, curl.attach(1));
+        gl.uniform1f(vorticityProgram.uniforms.curl, config.CURL);
+        gl.uniform1f(vorticityProgram.uniforms.dt, dt);
+        blit(velocity.write.fbo);
+        velocity.swap();
+
+        divergenceProgram.bind();
+        gl.uniform2f(divergenceProgram.uniforms.texelSize, 1.0 / simWidth, 1.0 / simHeight);
+        gl.uniform1i(divergenceProgram.uniforms.uVelocity, velocity.read.attach(0));
+        blit(divergence.fbo);
+
+        clearProgram.bind();
+        gl.uniform1i(clearProgram.uniforms.uTexture, pressure.read.attach(0));
+        gl.uniform1f(clearProgram.uniforms.value, config.PRESSURE_DISSIPATION);
+        blit(pressure.write.fbo);
+        pressure.swap();
+
+        pressureProgram.bind();
+        gl.uniform2f(pressureProgram.uniforms.texelSize, 1.0 / simWidth, 1.0 / simHeight);
+        gl.uniform1i(pressureProgram.uniforms.uDivergence, divergence.attach(0));
+        for (let i = 0; i < config.PRESSURE_ITERATIONS; i++) {
+            gl.uniform1i(pressureProgram.uniforms.uPressure, pressure.read.attach(1));
+            blit(pressure.write.fbo);
+            pressure.swap();
+        }
+
+        gradienSubtractProgram.bind();
+        gl.uniform2f(gradienSubtractProgram.uniforms.texelSize, 1.0 / simWidth, 1.0 / simHeight);
+        gl.uniform1i(gradienSubtractProgram.uniforms.uPressure, pressure.read.attach(0));
+        gl.uniform1i(gradienSubtractProgram.uniforms.uVelocity, velocity.read.attach(1));
+        blit(velocity.write.fbo);
+        velocity.swap();
+
+        advectionProgram.bind();
+        gl.uniform2f(advectionProgram.uniforms.texelSize, 1.0 / simWidth, 1.0 / simHeight);
+        if (!ext.supportLinearFiltering)
+            gl.uniform2f(advectionProgram.uniforms.dyeTexelSize, 1.0 / simWidth, 1.0 / simHeight);
+        let velocityId = velocity.read.attach(0);
+        gl.uniform1i(advectionProgram.uniforms.uVelocity, velocityId);
+        gl.uniform1i(advectionProgram.uniforms.uSource, velocityId);
+        gl.uniform1f(advectionProgram.uniforms.dt, dt);
+        gl.uniform1f(advectionProgram.uniforms.dissipation, config.VELOCITY_DISSIPATION);
+        blit(velocity.write.fbo);
+        velocity.swap();
+
+        gl.viewport(0, 0, dyeWidth, dyeHeight);
+
+        if (!ext.supportLinearFiltering)
+            gl.uniform2f(advectionProgram.uniforms.dyeTexelSize, 1.0 / dyeWidth, 1.0 / dyeHeight);
+        gl.uniform1i(advectionProgram.uniforms.uVelocity, velocity.read.attach(0));
+        gl.uniform1i(advectionProgram.uniforms.uSource, density.read.attach(1));
+        gl.uniform1f(advectionProgram.uniforms.dissipation, config.DENSITY_DISSIPATION);
+        blit(density.write.fbo);
+        density.swap();
+    }
+
+    function render(target) {
+        if (config.BLOOM)
+            applyBloom(density.read, bloom);
+
+        if (target == null || !config.TRANSPARENT) {
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+            gl.enable(gl.BLEND);
+        }
+        else {
+            gl.disable(gl.BLEND);
+        }
+
+        let width = target == null ? gl.drawingBufferWidth : dyeWidth;
+        let height = target == null ? gl.drawingBufferHeight : dyeHeight;
+
+        gl.viewport(0, 0, width, height);
+
+        if (!config.TRANSPARENT) {
+            colorProgram.bind();
+            let bc = config.BACK_COLOR;
+            gl.uniform4f(colorProgram.uniforms.color, bc.r / 255, bc.g / 255, bc.b / 255, 1);
+            blit(target);
+        }
+
+        if (target == null && config.TRANSPARENT) {
+            backgroundProgram.bind();
+            gl.uniform1f(backgroundProgram.uniforms.aspectRatio, canvas.width / canvas.height);
+            blit(null);
+        }
+
+        if (config.SHADING) {
+            let program = config.BLOOM ? displayBloomShadingProgram : displayShadingProgram;
+            program.bind();
+            gl.uniform2f(program.uniforms.texelSize, 1.0 / width, 1.0 / height);
+            gl.uniform1i(program.uniforms.uTexture, density.read.attach(0));
+            if (config.BLOOM) {
+                gl.uniform1i(program.uniforms.uBloom, bloom.attach(1));
+                gl.uniform1i(program.uniforms.uDithering, ditheringTexture.attach(2));
+                let scale = getTextureScale(ditheringTexture, width, height);
+                gl.uniform2f(program.uniforms.ditherScale, scale.x, scale.y);
+            }
+        }
+        else {
+            let program = config.BLOOM ? displayBloomProgram : displayProgram;
+            program.bind();
+            gl.uniform1i(program.uniforms.uTexture, density.read.attach(0));
+            if (config.BLOOM) {
+                gl.uniform1i(program.uniforms.uBloom, bloom.attach(1));
+                gl.uniform1i(program.uniforms.uDithering, ditheringTexture.attach(2));
+                let scale = getTextureScale(ditheringTexture, width, height);
+                gl.uniform2f(program.uniforms.ditherScale, scale.x, scale.y);
+            }
+        }
+
+        blit(target);
+    }
+
+    function applyBloom(source, destination) {
+        if (bloomFramebuffers.length < 2)
+            return;
+
+        let last = destination;
+
+        gl.disable(gl.BLEND);
+        bloomPrefilterProgram.bind();
+        let knee = config.BLOOM_THRESHOLD * config.BLOOM_SOFT_KNEE + 0.0001;
+        let curve0 = config.BLOOM_THRESHOLD - knee;
+        let curve1 = knee * 2;
+        let curve2 = 0.25 / knee;
+        gl.uniform3f(bloomPrefilterProgram.uniforms.curve, curve0, curve1, curve2);
+        gl.uniform1f(bloomPrefilterProgram.uniforms.threshold, config.BLOOM_THRESHOLD);
+        gl.uniform1i(bloomPrefilterProgram.uniforms.uTexture, source.attach(0));
+        gl.viewport(0, 0, last.width, last.height);
+        blit(last.fbo);
+
+        bloomBlurProgram.bind();
+        for (let i = 0; i < bloomFramebuffers.length; i++) {
+            let dest = bloomFramebuffers[i];
+            gl.uniform2f(bloomBlurProgram.uniforms.texelSize, 1.0 / last.width, 1.0 / last.height);
+            gl.uniform1i(bloomBlurProgram.uniforms.uTexture, last.attach(0));
+            gl.viewport(0, 0, dest.width, dest.height);
+            blit(dest.fbo);
+            last = dest;
+        }
+
+        gl.blendFunc(gl.ONE, gl.ONE);
+        gl.enable(gl.BLEND);
+
+        for (let i = bloomFramebuffers.length - 2; i >= 0; i--) {
+            let baseTex = bloomFramebuffers[i];
+            gl.uniform2f(bloomBlurProgram.uniforms.texelSize, 1.0 / last.width, 1.0 / last.height);
+            gl.uniform1i(bloomBlurProgram.uniforms.uTexture, last.attach(0));
+            gl.viewport(0, 0, baseTex.width, baseTex.height);
+            blit(baseTex.fbo);
+            last = baseTex;
+        }
+
+        gl.disable(gl.BLEND);
+        bloomFinalProgram.bind();
+        gl.uniform2f(bloomFinalProgram.uniforms.texelSize, 1.0 / last.width, 1.0 / last.height);
+        gl.uniform1i(bloomFinalProgram.uniforms.uTexture, last.attach(0));
+        gl.uniform1f(bloomFinalProgram.uniforms.intensity, config.BLOOM_INTENSITY);
+        gl.viewport(0, 0, destination.width, destination.height);
+        blit(destination.fbo);
+    }
+
+    function splat(x, y, dx, dy, color) {
+        gl.viewport(0, 0, simWidth, simHeight);
+        splatProgram.bind();
+        gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
+        gl.uniform1f(splatProgram.uniforms.aspectRatio, canvas.width / canvas.height);
+        gl.uniform2f(splatProgram.uniforms.point, x / canvas.width, 1.0 - y / canvas.height);
+        gl.uniform3f(splatProgram.uniforms.color, dx, -dy, 1.0);
+        gl.uniform1f(splatProgram.uniforms.radius, config.SPLAT_RADIUS / 100.0);
+        blit(velocity.write.fbo);
+        velocity.swap();
+
+        gl.viewport(0, 0, dyeWidth, dyeHeight);
+        gl.uniform1i(splatProgram.uniforms.uTarget, density.read.attach(0));
+        gl.uniform3f(splatProgram.uniforms.color, color.r, color.g, color.b);
+        blit(density.write.fbo);
+        density.swap();
+    }
+
+    function multipleSplats(amount) {
+        for (let i = 0; i < amount; i++) {
+            const color = generateColor();
+            color.r *= 10.0;
+            color.g *= 10.0;
+            color.b *= 10.0;
+            const x = canvas.width * Math.random();
+            const y = canvas.height * Math.random();
+            const dx = 1000 * (Math.random() - 0.5);
+            const dy = 1000 * (Math.random() - 0.5);
+            splat(x, y, dx, dy, color);
+        }
+    }
+
+    function resizeCanvas() {
+        if (canvas.width != canvas.clientWidth || canvas.height != canvas.clientHeight) {
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+            initFramebuffers();
+        }
+    }
+
+    // The canvas renders BEHIND page content, so pointer data is read from window
+    // events and mapped into canvas space via its bounding rect. Listeners are
+    // passive and never preventDefault, so page scroll is untouched.
+    function pointerPos(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    const teardown = [];
+    function on(target, type, handler, opts) {
+        target.addEventListener(type, handler, opts);
+        teardown.push(() => target.removeEventListener(type, handler, opts));
+    }
+
+    on(window, 'mousemove', e => {
+        const { x, y } = pointerPos(e.clientX, e.clientY);
+        const p = pointers[0];
+        if (!p.everMoved) {
+            p.everMoved = true;
+            p.x = x;
+            p.y = y;
+            p.down = true;
+            return;
+        }
+        p.down = true;
+        p.moved = true;
+        p.dx = (x - p.x) * 5.0;
+        p.dy = (y - p.y) * 5.0;
+        p.x = x;
+        p.y = y;
+        p.color = generateColor();
+    });
+
+    on(window, 'touchmove', e => {
+        const touches = e.targetTouches;
+        for (let i = 0; i < touches.length; i++) {
+            if (i >= pointers.length)
+                pointers.push(new pointerPrototype());
+            const p = pointers[i];
+            const { x, y } = pointerPos(touches[i].clientX, touches[i].clientY);
+            p.down = true;
+            p.moved = p.everMoved === true;
+            p.everMoved = true;
+            p.dx = (x - p.x) * 8.0;
+            p.dy = (y - p.y) * 8.0;
+            p.x = x;
+            p.y = y;
+        }
+    }, { passive: true });
+
+    on(window, 'touchstart', e => {
+        const touches = e.targetTouches;
+        for (let i = 0; i < touches.length; i++) {
+            if (i >= pointers.length)
+                pointers.push(new pointerPrototype());
+            const p = pointers[i];
+            const { x, y } = pointerPos(touches[i].clientX, touches[i].clientY);
+            p.id = touches[i].identifier;
+            p.down = true;
+            p.x = x;
+            p.y = y;
+            p.color = generateColor();
+        }
+    }, { passive: true });
+
+    on(window, 'mouseup', () => {
+        pointers[0].down = false;
+    });
+
+    on(window, 'touchend', e => {
+        const touches = e.changedTouches;
+        for (let i = 0; i < touches.length; i++)
+            for (let j = 0; j < pointers.length; j++)
+                if (touches[i].identifier == pointers[j].id)
+                    pointers[j].down = false;
+    });
+
+    return function destroy() {
+        destroyed = true;
+        if (rafHandle) cancelAnimationFrame(rafHandle);
+        for (const off of teardown) off();
+    };
+
+    function generateColor() {
+        // Fluorescent blue ink, ranging from ice blue to electric blue.
+        const h = 0.54 + Math.random() * 0.11;
+        let c = HSVtoRGB(h, 0.95, 1.0);
+        c.r *= 0.92;
+        c.g *= 0.92;
+        c.b *= 0.92;
+        return c;
+    }
+
+    function HSVtoRGB(h, s, v) {
+        let r, g, b, i, f, p, q, t;
+        i = Math.floor(h * 6);
+        f = h * 6 - i;
+        p = v * (1 - s);
+        q = v * (1 - f * s);
+        t = v * (1 - (1 - f) * s);
+
+        switch (i % 6) {
+            case 0: r = v, g = t, b = p; break;
+            case 1: r = q, g = v, b = p; break;
+            case 2: r = p, g = v, b = t; break;
+            case 3: r = p, g = q, b = v; break;
+            case 4: r = t, g = p, b = v; break;
+            case 5: r = v, g = p, b = q; break;
+        }
+        return { r, g, b };
+    }
+
+    function getResolution(resolution) {
+        let aspectRatio = gl.drawingBufferWidth / gl.drawingBufferHeight;
+        if (aspectRatio < 1)
+            aspectRatio = 1.0 / aspectRatio;
+
+        let max = Math.round(resolution * aspectRatio);
+        let min = Math.round(resolution);
+
+        if (gl.drawingBufferWidth > gl.drawingBufferHeight)
+            return { width: max, height: min };
+        else
+            return { width: min, height: max };
+    }
+
+    function getTextureScale(texture, width, height) {
+        return { x: width / texture.width, y: height / texture.height };
+    }
+}
+</script>
+</body>
+</html>
