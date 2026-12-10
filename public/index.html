@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CitRoha — Web Development, SEO, Social &amp; Lead Generation</title>
 <meta name="description" content="CitRoha builds the website, the search visibility, the social presence and the lead flow that turn strangers into enquiries. Web development, SEO, social media marketing and lead generation from one team.">
+<link rel="canonical" href="https://www.citroha.com/">
+<meta property="og:url" content="https://www.citroha.com/">
 <meta name="theme-color" content="#04050c">
 <meta property="og:title" content="CitRoha — one partner for the whole growth stack">
 <meta property="og:description" content="Web development, SEO, social media marketing and lead generation, run as one connected system.">
@@ -50,6 +52,8 @@ body {
   overflow-x: hidden;
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+.service-detail { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
 
 /* adaptive rem grid */
 html { font-size: 16px; }
@@ -447,7 +451,7 @@ h2 {
         <article class="card" data-anim style="--d:0ms">
           <div class="card-num">01</div>
           <h3>Web development</h3>
-          <p>Fast, findable sites built to convert &mdash; not brochures that sit there looking expensive while the enquiry form goes cold.</p>
+          <p>Business websites that help visitors choose a service and send an enquiry. <a class="service-detail" href="/services/web-development">Explore web development →</a></p>
           <div class="chips"><span class="chip">Design &amp; build</span><span class="chip">Landing pages</span><span class="chip">Core Web Vitals</span><span class="chip">CMS</span></div>
         </article>
         <article class="card" data-anim style="--d:90ms">
@@ -485,16 +489,16 @@ h2 {
       <div class="works-carousel" role="region" aria-roledescription="carousel" aria-label="Project homepages">
         <div class="works-track" id="works-track" tabindex="0" aria-label="Project previews. Use left and right arrow keys to browse." data-lenis-prevent>
           <article class="work-slide" role="group" aria-roledescription="slide" aria-label="1 of 7: Chetna Dental Centre">
-            <a class="work-link" href="https://chetnadental.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Chetna Dental Centre (opens in a new tab)">
+            <a class="work-link" href="/work/chetna-dental-centre" aria-label="Read the Chetna Dental Centre website case study">
               <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>chetnadental.com</span><span aria-hidden="true">↗</span></div>
-              <div class="work-image"><img src="/images/work/chetna-dental.png" width="1264" height="878" loading="lazy" decoding="async" alt="Chetna Dental Centre homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-image"><img src="/images/work/chetna-dental.png" width="1264" height="878" loading="lazy" decoding="async" alt="Chetna Dental Centre homepage showing three dentists and the appointment button"><span class="work-visit">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
               <div class="work-caption"><div><p>Dental care</p><h3>Chetna Dental Centre</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
             </a>
           </article>
           <article class="work-slide" role="group" aria-roledescription="slide" aria-label="2 of 7: Farhan Exports">
-            <a class="work-link" href="https://farhanexports.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Farhan Exports (opens in a new tab)">
+            <a class="work-link" href="/work/farhan-exports" aria-label="Read the Farhan Exports website case study">
               <div class="work-browser"><span class="work-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>farhanexports.com</span><span aria-hidden="true">↗</span></div>
-              <div class="work-image"><img src="/images/work/farhan-exports.png" width="1264" height="878" loading="lazy" decoding="async" alt="Farhan Exports homepage preview"><span class="work-visit">Visit website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+              <div class="work-image"><img src="/images/work/farhan-exports.png" width="1264" height="878" loading="lazy" decoding="async" alt="Farhan Exports homepage featuring a leather tote and a project enquiry link"><span class="work-visit">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
               <div class="work-caption"><div><p>Leather goods manufacturing</p><h3>Farhan Exports</h3></div><span class="work-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
             </a>
           </article>
@@ -716,7 +720,7 @@ h2 {
         <div>
           <h4>Services</h4>
           <ul>
-            <li><a href="#services">Web development</a></li>
+            <li><a class="" href="/services/web-development">Web development</a></li>
             <li><a href="#services">SEO</a></li>
             <li><a href="#services">Social media marketing</a></li>
             <li><a href="#services">Lead generation</a></li>
