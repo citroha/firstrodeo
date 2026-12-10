@@ -55,6 +55,7 @@ body {
 
 .service-detail { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
 
+.enquiry-note { font-size:.82rem; color:var(--body-muted); line-height:1.5; }
 /* adaptive rem grid */
 html { font-size: 16px; }
 @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
@@ -695,7 +696,8 @@ h2 {
             <button class="btn btn-accent" type="submit">Send it over
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="enquiry-note">When you send an enquiry, we save the first page visited in this tab and a general traffic source alongside it.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </div>
         </form>
       </div>
@@ -744,7 +746,7 @@ h2 {
 
 </div>
 
-<script src="/enquiry.js" defer></script>
+<script type="module" src="/enquiry.js"></script>
 <script type="module">
 import Lenis from "lenis";
 

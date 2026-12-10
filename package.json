@@ -6,7 +6,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "test": "node --test test/security.test.js"
+    "test": "node --test"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
